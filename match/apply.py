@@ -122,7 +122,7 @@ def judge(row, counts):
         return 'size not stated'
     if row['score'] < RULES['score'] or row['gap'] < RULES['gap']:
         return 'not sure'
-    if WINE.search(plain(name)):  # grape names and flour types: the maker is often left out
+    if WINE.search(plain(name)) or any(re.match(r"caj od", plain(t)) for t in row["there"]):  # grape names, flour types, plain herbal tea: the maker is often left out
         return 'maker unknown'
     if variant(name, there):
         return 'variant'

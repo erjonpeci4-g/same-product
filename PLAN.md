@@ -15,7 +15,7 @@
 **The finding.** 14,582 products are sold in Croatia and Serbia. The typical one costs 4.1% more in Croatia (range 3.9 to 4.5%), but at average pay before tax it takes 50% longer to earn in Serbia, and longer for 96% of the products.
 Limits: every product counts the same, whatever people buy; half of them are body care, because dm sells in both; own brands and loose food are missing; one day, 24 and 25 December 2026; pay before tax. In products sold by 3 or more chains in both countries, Croatia is 9.6% dearer. This says nothing about why.
 
-**Matching the Bulgarian lists** (24,710 items without a barcode; 1,277 matched for sure, 5%):
+**Matching the Bulgarian lists** (24,710 items without a barcode; 1,276 matched for sure, 5%):
 | | Checked | Clearly right | Wrong | Could not tell | Share right, range |
 |---|---|---|---|---|---|
 | Matched by name, trained model and rules | 120 | 112 | 3 | 5 | 93%, 87 to 97% |
@@ -23,7 +23,7 @@ Limits: every product counts the same, whatever people buy; half of them are bod
 | Baseline: closest spelling and same size, equally many matches | 61 | 50 | 8 | 3 | 82%, 70 to 90% |
 
 - Labels are in `match/labels.csv` and `match/labels_baseline.csv`. **An AI model wrote them from the names, not a person with the packs in hand**, and it knew which method each came from. The two ranges overlap a little.
-- The checked names were random, from the half of all names never looked at while setting the rules. The rules were frozen first and scored once. The mistakes found were then taken out of the app.
+- The checked names were random, from the half of all names never looked at while setting the rules. The rules were frozen first and scored once. The mistakes found were then taken out of the app, and one more seen later (a rosehip tea without a maker) led to one more rule. The table was not scored again.
 - Being sure costs a lot: 95% of these items are not shown. Many have no size in the name.
 - A second test hid real barcodes of Bulgarian items (168 with an answer): the right barcode came first for 42% with the trained model, 33% by spelling, 24% by the language model alone. These are low because one product often has several barcodes.
 
