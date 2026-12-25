@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Product</title>
+<style>
+@font-face { font-family: Tag; src: url(/fonts/BarlowCondensed-SemiBold.ttf); font-weight: 600 }
+@font-face { font-family: Text; src: url(/fonts/Barlow-Regular.ttf); font-weight: 400 }
+@font-face { font-family: Text; src: url(/fonts/Barlow-SemiBold.ttf); font-weight: 600 }
+:root {
+  --floor: #dfe3e6; --paper: #fdfdfb; --ink: #23202b; --soft: #5d5a66; --line: #b9bfc5;
+  --rail: #8d959c; --cheap: #ffd91a; --sale: #c4122f;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--floor); color: var(--ink); font: 400 17px/1.45 Text, sans-serif }
+button, input, select { font: inherit; color: inherit }
+a { color: inherit }
+main, header { max-width: 1080px; margin: 0 auto; padding: 0 24px }
+header { display: flex; align-items: center; gap: 24px; padding-top: 22px; padding-bottom: 14px }
+.home { font: 600 27px/1 Tag; border: 0; background: none; padding: 6px 0; cursor: pointer }
+.home:hover { text-decoration: underline; text-underline-offset: 5px }
+header nav { margin-left: auto; display: flex; gap: 8px }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
+
+h1 { font: 600 clamp(38px, 6vw, 62px)/1.02 Tag; margin: 26px 0 18px; max-width: 17ch; text-wrap: balance }
+h2 { font: 600 27px/1.1 Tag; margin: 44px 0 12px }
+p { max-width: 64ch; margin: 0 0 12px }
+.soft { color: var(--soft) }
+
+.btn { border: 1.5px solid var(--ink); background: transparent; border-radius: 4px; padding: 8px 14px; cursor: pointer; text-decoration: none; display: inline-block }
+.btn:hover { background: var(--paper) }
+.btn.main { background: var(--ink); color: var(--paper); font-weight: 600; padding: 12px 26px }
+.btn.main:hover { background: #3f3a4d }
+form { display: flex; gap: 10px; max-width: 720px }
+form input { flex: 1; min-width: 0; border: 1.5px solid var(--ink); border-radius: 4px; background: var(--paper); padding: 12px 16px; font-size: 19px }
+.examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; align-items: center }
+
+/* the shelf edge: a grey strip that price labels are pushed into */
+.shelf { position: relative; display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 18px; padding: 0 18px 30px; margin: 26px 0 10px }
+.shelf::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: calc(100% - 42px); background: linear-gradient(#a7aeb4, var(--rail) 12%, #a2a9af 50%, #7f878e); border-radius: 3px }
+.label { position: relative; background: var(--paper); border-radius: 3px; padding: 14px 18px 16px; margin-top: 26px; margin-bottom: 14px; min-height: 206px; display: flex; flex-direction: column; box-shadow: 0 1px 2px #0005 }
+.label.cheap { background: var(--cheap) }
+.label .where { font-weight: 600; display: flex; justify-content: space-between; gap: 8px }
+.label .big { font: 600 clamp(66px, 9.4vw, 112px)/.86 Tag; margin: 18px 0 14px; display: flex; align-items: flex-start; letter-spacing: -.01em }
+.label .big sup { font-size: .46em; line-height: .95; margin-left: .06em; vertical-align: baseline }
+.label .big small { font-size: .3em; line-height: 1; align-self: flex-end; margin: 0 0 .12em .3em; letter-spacing: 0 }
+.label .foot { margin-top: auto; font-size: 15px; line-height: 1.35 }
+.label.none { background: transparent; border: 1.5px dashed #fff9; color: #fff; box-shadow: none }
+.label.none .foot { color: #fff }
+
+.switch { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden }
+.switch button { border: 0; background: transparent; padding: 9px 18px; cursor: pointer }
+.switch button[aria-pressed=true] { background: var(--ink); color: var(--paper); font-weight: 600 }
+.bar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center }
+
+.top { display: flex; gap: 28px; align-items: flex-end; justify-content: space-between; margin-top: 18px }
+.top h1 { margin: 8px 0 8px; font-size: clamp(32px, 4.6vw, 50px); max-width: 24ch }
+.code { background: var(--paper); padding: 10px 14px 6px; border-radius: 3px; text-align: center; font-size: 14px; letter-spacing: .12em; flex: none }
+.code svg { display: block; height: 50px; width: 190px; margin-bottom: 3px }
+
+.say { font-size: 20px; line-height: 1.4; margin: 6px 0 0 }
+
+table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 3px }
+th, td { text-align: left; padding: 9px 14px; border-top: 1px solid #dcdfe2; vertical-align: top }
+thead th { border-top: 0; font-weight: 600; font-size: 15px }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+tr.land th { font: 600 21px/1 Tag; padding-top: 18px; border-top: 1.5px solid var(--ink) }
+tbody:first-of-type tr.land th { border-top: 1px solid #dcdfe2 }
+.sale { color: var(--sale); font-weight: 600 }
+.wide { overflow-x: auto }
+.proof { border: 0; background: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap }
+.proofbox td { background: #f1f2f1; font-size: 15.5px; border-top: 0 }
+.proofbox p { margin: 0 0 4px; overflow-wrap: anywhere; max-width: 90ch }
+
+.list { list-style: none; margin: 0; padding: 0; background: var(--paper); border-radius: 3px }
+.list button { width: 100%; display: grid; grid-template-columns: 1fr repeat(3, 92px); gap: 10px; align-items: center; text-align: left; border: 0; border-top: 1px solid #dcdfe2; background: none; padding: 10px 14px; cursor: pointer }
+.list li:first-child button { border-top: 0 }
+.list button:hover { background: #f1f2f1 }
+.list .t b { font-weight: 600; display: block; overflow-wrap: anywhere }
+.list .p { font: 600 24px/1 Tag; text-align: right; padding: 5px 7px; border-radius: 3px }
+.list .p.cheap { background: var(--cheap) }
+.listhead { display: grid; grid-template-columns: 1fr repeat(3, 92px); gap: 10px; padding: 0 14px 6px; font-size: 15px }
+.listhead span { text-align: right; padding-right: 7px }
+.listhead span:first-child { text-align: left }
+
+.chart { background: var(--paper); border-radius: 3px; padding: 14px 10px 8px; position: relative }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible }
+.chart text { font: 400 14px Text; fill: var(--ink) }
+.chart .name { font-weight: 600 }
+.read { min-height: 26px; padding: 0 8px }
+footer { margin: 60px 0 40px; border-top: 1.5px solid var(--ink); padding-top: 14px; font-size: 15.5px }
+.wait { padding: 60px 0 }
+
+@media (max-width: 720px) {
+  main, header { padding-left: 16px; padding-right: 16px }
+  .shelf { grid-template-columns: 1fr; gap: 0; padding: 14px 10px; margin-top: 18px }
+  .shelf::before { top: 0; height: 100% }
+  .label { min-height: 0; margin: 5px 0; padding: 10px 14px; display: grid; grid-template-columns: 1fr auto; align-items: center }
+  .label .where { display: block }
+  .label .big { margin: 4px 0; font-size: 62px; grid-row: 1 / 3; grid-column: 2 }
+  .label .foot { grid-column: 1 }
+  .top { display: block }
+  .code { display: inline-block; margin-top: 8px }
+  .list button, .listhead { grid-template-columns: 1fr repeat(3, 56px); gap: 5px; padding-left: 10px; padding-right: 10px }
+  .list .p { font-size: 20px; padding: 5px 4px }
+  .listhead span { padding-right: 4px; font-size: 14px }
+  th, td { padding: 9px 10px }
+  form { flex-wrap: wrap } form .btn { flex: 1 }
+  .there { min-width: 170px }
+}
+@media (prefers-reduced-motion: no-preference) { .label { transition: background .18s } }
+</style>
+</head>
+<body>
+<header>
+  <button class="home" id="home">Same Product</button>
+  <nav><button class="btn" id="go-sources">Where the numbers come from</button></nav>
+</header>
+<main id="main"><p class="wait">Loading…</p></main>
+<script>
+const LAND = { HR: 'Croatia', RS: 'Serbia', BG: 'Bulgaria' }, KEYS = ['HR', 'RS', 'BG']
+const EXAMPLES = /*EXAMPLES*/[]/*END*/
+const main = document.getElementById('main')
+let about, unit = 'price'
+
+const get = async path => { const r = await fetch(path); if (!r.ok) throw Error(r.status); return r.json() }
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const euro = v => '€' + v.toFixed(2)
+const day = s => new Date(s + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+const month = s => new Date(s + 'T12:00').toLocaleDateString('en-GB', { month: 'short', year: '2-digit' })
+const minutes = (v, c) => v / about.per_minute[c]
+const lasts = m => m < 1 ? `${Math.round(m * 60)} s` : m < 60 ? `${Math.round(m)} min` : `${Math.floor(m / 60)} h ${Math.round(m % 60)} min`
+const value = (v, c) => unit === 'price' ? v : minutes(v, c)
+const show = (v, c) => unit === 'price' ? euro(v) : lasts(minutes(v, c))
+const lower = p => p[Object.keys(p).reduce((a, b) => p[b] < p[a] ? b : a)]
+const cheapest = (item, how) => { const has = KEYS.filter(c => item[c.toLowerCase()]); return has.reduce((a, b) => how(item[b.toLowerCase()], b) < how(item[a.toLowerCase()], a) ? b : a) }
+
+function big(v, c) {
+  if (unit === 'price') { const [e, s] = v.toFixed(2).split('.'); return `<div class="big">${e}<sup>${s}</sup><small>€</small></div>` }
+  const m = minutes(v, c)
+  if (m >= 60) return `<div class="big">${Math.floor(m / 60)}<small>h</small>${String(Math.round(m % 60)).padStart(2, '0')}<small>min</small></div>`
+  return `<div class="big">${m < 1 ? Math.round(m * 60) : Math.round(m)}<small>${m < 1 ? 'sec' : 'min'}</small></div>`
+}
+
+const toggle = () => `<div class="switch" role="group" aria-label="Show">
+  <button data-unit="price" aria-pressed="${unit === 'price'}">Price</button><button data-unit="work" aria-pressed="${unit === 'work'}">Work time</button></div>`
+
+function labels(p) {
+  const best = cheapest(p, value)
+  return KEYS.map(c => {
+    const v = p[c.toLowerCase()], offers = (p.offers || []).filter(o => o.country === c)
+    if (!v) return `<div class="label none"><div class="where">${LAND[c]}</div><div class="foot">Not found in the shops we read here.</div></div>`
+    return `<div class="label ${c === best ? 'cheap' : ''}"><div class="where"><span>${LAND[c]}</span></div>${big(v, c)}
+      <div class="foot">${unit === 'price' ? (offers.length > 1 ? `Middle price of ${offers.length} shop chains` : `Price at ${esc(offers[0]?.shop)}`) : `of average work pays for it`}<br>${day(offers[0]?.day || about.days[c])}</div></div>`
+  }).join('')
+}
+
+function sentence(p) {
+  const has = KEYS.filter(c => p[c.toLowerCase()]), v = c => value(p[c.toLowerCase()], c)
+  const lo = has.reduce((a, b) => v(b) < v(a) ? b : a), hi = has.reduce((a, b) => v(b) > v(a) ? b : a), r = v(hi) / v(lo)
+  if (r < 1.03) return `It ${unit === 'price' ? 'costs' : 'takes'} about the same in ${has.map(c => LAND[c]).join(' and ')}.`
+  const more = r >= 1.95 ? `${r.toFixed(1)} times as much` : `${Math.round((r - 1) * 100)}% more`
+  return unit === 'price' ? `In ${LAND[hi]} the same pack costs ${more} than in ${LAND[lo]}.`
+    : `Someone on average pay in ${LAND[hi]} works ${r >= 1.95 ? `${r.toFixed(1)} times as long` : `${Math.round((r - 1) * 100)}% longer`} for it than in ${LAND[lo]}.`
+}
+
+const L = ['0001101', '0011001', '0010011', '0111101', '0100011', '0110001', '0101111', '0111011', '0110111', '0001011']
+const R = L.map(s => s.replace(/./g, c => 1 - c)), G = R.map(s => [...s].reverse().join(''))
+const PAR = ['LLLLLL', 'LLGLGG', 'LLGGLG', 'LLGGGL', 'LGLLGG', 'LGGLLG', 'LGGGLL', 'LGLGLG', 'LGLGGL', 'LGGLGL']
+function bars(code) {
+  let d = code.replace(/^\D+:/, ''), s
+  if (/^00000\d{8}$/.test(d)) d = d.slice(5)
+  if (d.length === 8) s = '101' + [...d.slice(0, 4)].map(x => L[x]).join('') + '01010' + [...d.slice(4)].map(x => R[x]).join('') + '101'
+  else s = '101' + [...d.slice(1, 7)].map((x, i) => (PAR[d[0]][i] === 'L' ? L : G)[x]).join('') + '01010' + [...d.slice(7)].map(x => R[x]).join('') + '101'
+  return `<div class="code"><svg viewBox="0 0 ${s.length} 40" preserveAspectRatio="none" aria-hidden="true">${[...s].map((b, i) => b === '1' ? `<rect x="${i}" width="1.02" height="40"/>` : '').join('')}</svg>${d}</div>`
+}
+
+function rows(items) {
+  return `<div class="listhead"><span></span>${KEYS.map(c => `<span>${LAND[c]}</span>`).join('')}</div><ul class="list">` + items.map(p => {
+    const best = cheapest(p, value)
+    return `<li><button data-code="${p.code}"><span class="t"><b>${esc(p.name)}</b><span class="soft">${esc([p.size, `${p.shops} shop chains`].filter(Boolean).join(', '))}</span></span>
+      ${KEYS.map(c => p[c.toLowerCase()] ? `<span class="p ${c === best ? 'cheap' : ''}">${unit === 'price' ? p[c.toLowerCase()].toFixed(2) : lasts(minutes(p[c.toLowerCase()], c)).replace(/ (\d+) min/, ' $1')}</span>` : '<span class="p soft" title="Not found here">–</span>').join('')}</button></li>`
+  }).join('') + '</ul>'
+}
+
+const searchbox = (q = '') => `<form id="search"><input name="q" value="${esc(q)}" placeholder="Name or barcode" aria-label="Product name or barcode" autocomplete="off"><button class="btn main">Compare</button></form>`
+
+async function home() {
+  const f = about.finding
+  main.innerHTML = `<h1>What does the same product cost across the border?</h1>
+    <p class="soft">Same barcode, same size, in the supermarkets of Croatia, Serbia and Bulgaria.</p>
+    ${searchbox()}
+    <div class="examples"><span class="soft">Use an example</span>${EXAMPLES.map(e => `<button class="btn" data-code="${e.code}">${esc(e.label)}</button>`).join('')}</div>
+    <h2>Croatia and Serbia: nearly the same prices, not the same pay</h2>
+    <p>${f.products.toLocaleString('en')} products are on the shelves of both. The typical one costs ${Math.abs(f.price - 1) < .01 ? 'the same' : `${Math.round(Math.abs(f.price - 1) * 100)}% ${f.price > 1 ? 'more' : 'less'} in Croatia`},
+      but at average pay it takes ${Math.round((f.work - 1) * 100)}% longer to earn in Serbia.</p>
+    <h2>Biggest gaps right now</h2>
+    <div class="bar" id="gapbar"><div class="switch" role="group" aria-label="Where it is dearer"><button data-dear="HR" aria-pressed="true">Dearer in Croatia</button><button data-dear="RS" aria-pressed="false">Dearer in Serbia</button></div>
+      <select class="btn" id="shelfpick" aria-label="Kind of product"><option value="">All products</option>${about.shelves.map(s => `<option>${esc(s)}</option>`).join('')}</select></div>
+    <div id="gaps" style="margin-top:14px"></div>${foot()}`
+  let dear = 'HR'
+  const fill = async () => {
+    unit = 'price'
+    const items = await get(`/api/gaps?dear=${dear}&shelf=${encodeURIComponent(document.getElementById('shelfpick').value)}`)
+    document.getElementById('gaps').innerHTML = items.length ? rows(items) + '<p class="soft" style="margin-top:10px">Prices in euro. Only products that at least three chains sell in both countries. Yellow is the lowest.</p>' : '<p>No product of this kind is sold by three chains in both countries.</p>'
+  }
+  document.getElementById('shelfpick').onchange = fill
+  document.getElementById('gapbar').onclick = e => { const b = e.target.closest('[data-dear]'); if (!b) return; dear = b.dataset.dear; document.querySelectorAll('[data-dear]').forEach(x => x.setAttribute('aria-pressed', x === b)); fill() }
+  fill()
+}
+
+async function results(q) {
+  const items = await get('/api/search?q=' + encodeURIComponent(q))
+  if (items.length === 1) return go('#p=' + items[0].code, true)
+  const draw = () => {
+    main.innerHTML = `<div style="margin-top:20px">${searchbox(q)}</div>` + (items.length
+      ? `<h2>${items.length === 40 ? 'The first 40 products' : `${items.length} products`} with “${esc(q)}”</h2><div class="bar" style="margin-bottom:14px">${toggle()}</div>${rows(items)}`
+      : `<h2>Nothing found for “${esc(q)}”</h2><p>Try only the brand, or the barcode under the stripes. We show products that shops in at least two of the three countries sell today.</p>
+         <div class="examples">${EXAMPLES.map(e => `<button class="btn" data-code="${e.code}">${esc(e.label)}</button>`).join('')}</div>`) + foot()
+    wire(draw)
+  }
+  draw()
+}
+
+function chart(p) {
+  const W = 1000, H = 300, l = 52, r = 92, t = 16, b = 32
+  const lines = KEYS.filter(c => p.past[c]?.length > 1).map(c => ({ c, pts: p.past[c].map(([d, v]) => [+new Date(d + 'T12:00'), value(v, c), d]) }))
+  if (!lines.length) return ''
+  const xs = lines.flatMap(x => x.pts.map(q => q[0])), x0 = Math.min(...xs), x1 = Math.max(...xs), top = Math.max(...lines.flatMap(x => x.pts.map(q => q[1]))) * 1.12
+  const X = v => l + (v - x0) / (x1 - x0) * (W - l - r), Y = v => H - b - v / top * (H - t - b)
+  const step = [.1, .2, .5, 1, 2, 5, 10, 20, 30, 60, 120].find(s => top / s <= 5) || top / 4
+  let g = ''
+  for (let v = 0; v <= top; v += step) g += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dcdfe2"/><text x="${l - 8}" y="${Y(v) + 5}" text-anchor="end">${unit === 'price' ? v.toFixed(step < 1 ? 2 : 0) : Math.round(v)}</text>`
+  const days = [...new Set(lines.flatMap(x => x.pts.map(q => q[2])))].sort().filter(d => d.endsWith('-01')), every = Math.ceil(days.length / 7)
+  days.filter((_, i) => (days.length - 1 - i) % every === 0).forEach(d => g += `<text x="${X(+new Date(d + 'T12:00'))}" y="${H - 8}" text-anchor="middle">${month(d)}</text>`)
+  const ends = lines.map(x => ({ c: x.c, y: Y(x.pts.at(-1)[1]) })).sort((a, b) => a.y - b.y)
+  ends.forEach((e, i) => { if (i && e.y - ends[i - 1].y < 17) e.y = ends[i - 1].y + 17 })
+  const dash = { HR: '', RS: '9 5', BG: '2 5' }
+  lines.forEach(({ c, pts }) => {
+    const path = pts.map(([x, v], i) => i ? `H${X(x)}V${Y(v)}` : `M${X(x)} ${Y(v)}`).join('')
+    g += `<path d="${path}" fill="none" stroke="#23202b" stroke-width="2.6" stroke-dasharray="${dash[c]}" stroke-linecap="${c === 'BG' ? 'round' : 'butt'}"/><text class="name" x="${W - r + 10}" y="${ends.find(e => e.c === c).y + 5}">${LAND[c]}</text>`
+  })
+  return `<h2>Over time</h2><div class="chart"><div class="read soft" id="read">${unit === 'price' ? 'Euro' : 'Minutes of work'}. Move over the lines to read them.</div>
+    <svg viewBox="0 0 ${W} ${H}" id="plot" role="img" aria-label="Price over time in ${lines.map(x => LAND[x.c]).join(', ')}">${g}<line id="cur" y1="${t}" y2="${H - b}" stroke="#23202b" stroke-width="1" visibility="hidden"/></svg></div>
+    <p class="soft" style="margin-top:8px">Read on the 1st of each month and today. Serbia keeps lists only from September 2026 on, Bulgaria from November 2025.${unit === 'work' ? ' Pay is the latest figure for the whole line.' : ''}</p>`
+}
+
+function readChart(p) {
+  const plot = document.getElementById('plot'); if (!plot) return
+  const all = [...new Set(KEYS.flatMap(c => (p.past[c] || []).map(q => q[0])))].sort(), x0 = +new Date(all[0] + 'T12:00'), x1 = +new Date(all.at(-1) + 'T12:00')
+  plot.onpointermove = e => {
+    const box = plot.getBoundingClientRect(), at = x0 + ((e.clientX - box.left) / box.width * 1000 - 52) / (1000 - 144) * (x1 - x0)
+    const d = all.reduce((a, b) => Math.abs(new Date(b + 'T12:00') - at) < Math.abs(new Date(a + 'T12:00') - at) ? b : a), x = 52 + (new Date(d + 'T12:00') - x0) / (x1 - x0) * 856
+    const cur = document.getElementById('cur'); cur.setAttribute('x1', x); cur.setAttribute('x2', x); cur.setAttribute('visibility', 'visible')
+    document.getElementById('read').textContent = `${day(d)}: ` + KEYS.map(c => { const q = (p.past[c] || []).find(q => q[0] === d); return q && `${LAND[c]} ${show(q[1], c)}` }).filter(Boolean).join(', ')
+  }
+}
+
+const HOW = { barcode: 'Same barcode.', number: 'No barcode published. Matched by the number this chain uses for the item in both countries, and by name and size.', name: 'No barcode published. Matched by name and size.' }
+
+function shops(p) {
+  return KEYS.filter(c => p[c.toLowerCase()]).map(c => `<tbody><tr class="land"><th colspan="5">${LAND[c]}</th></tr>` + p.offers.map((o, i) => o.country !== c ? '' : `
+    <tr><td><b style="font-weight:600">${esc(o.shop)}</b></td><td class="num">${euro(o.euro)}${o.currency === 'RSD' && o.price ? `<br><span class="soft">${o.price.toFixed(2)} din.</span>` : ''}</td>
+      <td class="num">${o.promo_euro && o.promo_euro < o.euro ? `<span class="sale">${euro(o.promo_euro)}</span>` : ''}</td><td class="there">${esc(o.name)}</td>
+      <td><button class="proof" data-proof="${i}" aria-expanded="false">Show source</button></td></tr>
+    <tr class="proofbox" id="proof${i}" hidden><td colspan="5"><p>${HOW[o.how]}</p>
+      <p>${o.stores > 1 ? `Most common of ${o.stores.toLocaleString('en')} listed prices in this chain${o.highest > o.lowest ? `, which run from ${o.lowest.toFixed(2)} to ${o.highest.toFixed(2)} ${o.currency === 'RSD' ? 'din.' : '€'} with sales` : ''}.` : 'The chain lists one price.'}</p>
+      <p>${o.line ? `Row ${o.line.toLocaleString('en')} of` : 'From'} ${esc((o.inside || o.file).split('/').pop() === 'prices.csv' ? o.inside : o.inside || 'the price list')}, list of ${day(o.day)}, downloaded ${day(o.fetched.slice(0, 10))}. <a href="${esc(o.url)}" rel="noreferrer">Open the file</a></p></td></tr>`).join('') + '</tbody>').join('')
+}
+
+async function item(code) {
+  let p
+  try { p = await get('/api/product?code=' + encodeURIComponent(code)) } catch { return main.innerHTML = `<h2>This product is not on sale in two countries today</h2><button class="btn" id="back">Back to the start</button>`, document.getElementById('back').onclick = () => go('') }
+  const draw = () => {
+    main.innerHTML = `<div class="bar" style="margin-top:10px"><button class="btn" id="back">Back</button></div>
+      <div class="top"><div><h1>${esc(p.name)}</h1><p class="soft">${esc([p.brand, p.size, p.shelf].filter(Boolean).join(', '))}</p></div>${bars(p.code)}</div>
+      <div class="shelf">${labels(p)}</div>
+      <div class="bar" style="margin-top:4px">${toggle()}<p class="say" style="margin:0">${sentence(p)}</p></div>
+      ${unit === 'work' ? `<p class="soft" style="margin-top:12px">Average monthly pay before tax: ${KEYS.map(c => `${LAND[c]} €${Math.round(about.pay[c].euro).toLocaleString('en')}`).join(', ')}, for 40 hours a week.</p>` : ''}
+      ${chart(p)}
+      <h2>In every shop</h2><div class="wide"><table><thead><tr><th>Shop</th><th class="num">Price</th><th class="num">On sale</th><th>Name on their list</th><th></th></tr></thead>${shops(p)}</table></div>${foot()}`
+    document.getElementById('back').onclick = () => history.length > 1 && cameFrom ? history.back() : go('')
+    main.querySelectorAll('[data-proof]').forEach(b => b.onclick = () => { const x = document.getElementById('proof' + b.dataset.proof); x.hidden = !x.hidden; b.textContent = x.hidden ? 'Show source' : 'Hide source'; b.setAttribute('aria-expanded', !x.hidden) })
+    readChart(p); wire(draw)
+  }
+  draw()
+}
+
+async function sources() {
+  const s = await get('/api/sources'), c = about.credits, d = about.doubt
+  main.innerHTML = `<div class="bar" style="margin-top:10px"><button class="btn" id="back">Back</button></div>
+    <h1>Where the numbers come from</h1>
+    <p>Shops in these countries must publish their price lists. We read them as they are, before anyone rounds or picks.</p>
+    ${KEYS.map(k => `<h2>${LAND[k]}</h2><p><a href="${c[k].url}" rel="noreferrer">${esc(c[k].name)}</a>. ${esc(c[k].terms)}</p>
+      <div class="wide"><table><thead><tr><th>Shop</th><th>Newest list</th><th class="num">Items today</th><th class="num">With barcode</th><th class="num">Lists kept</th><th class="num">Held back</th></tr></thead><tbody>
+      ${s.filter(x => x.country === k).map(x => `<tr><td>${esc(x.shop)}</td><td>${day(x.last)}${x.late > 3 ? `, ${x.late} days old` : ''}</td><td class="num">${x.items.toLocaleString('en')}</td><td class="num">${Math.round(x.coded / x.items * 100)}%</td><td class="num">${x.days}</td><td class="num">${x.held || ''}</td></tr>`).join('')}</tbody></table></div>`).join('')}
+    <h2>Kosovo</h2><p>We found no public price lists for shops in Kosovo, so it is not here.</p>
+    <h2>What we leave out</h2>
+    <p>Lists that fail a check are held back, for example three Bulgarian chains that still sent leva on the first day of the euro, or a file named after one shop with another shop’s prices inside.</p>
+    <p>Of ${about.looked_at.toLocaleString('en')} products found in two countries, ${Object.values(d).reduce((a, b) => a + b, 0).toLocaleString('en')} are not shown: shops disagree about the size of ${d.size || 0}, and the prices of ${d.price || 0} are too far apart to be the same pack.</p>
+    <h2>How to read a price</h2>
+    <p>The price is the normal shelf price with tax, not the sale price. For a chain it is the price most of its shops ask. For a country it is the middle one of its chains. Loyalty card prices are not in the lists. Bottle deposits may or may not be included.</p>
+    <p>Bulgarian lists have no barcodes. There we match by name and size, and show only the ones we are sure of. Each shop row says how it was matched.</p>
+    <p>Pay: ${KEYS.map(k => `<a href="${about.pay[k].url}" rel="noreferrer">${esc(about.pay[k].office)}</a>`).join(', ')}. One euro is ${about.rate.toFixed(2)} dinars (<a href="${about.rate_from.replace(/&/g, '&amp;')}" rel="noreferrer">Eurostat</a>).</p>${foot()}`
+  document.getElementById('back').onclick = () => cameFrom ? history.back() : go('')
+}
+
+const foot = () => `<footer>Price lists of ${KEYS.map(c => `${day(about.days[c])} for ${LAND[c]}`).join(', ')}.</footer>`
+
+function wire(draw) { main.querySelectorAll('[data-unit]').forEach(b => b.onclick = () => { unit = b.dataset.unit; draw(); main.querySelector(`[data-unit=${unit}]`).focus({ preventScroll: true }) }) }
+let cameFrom = false
+function go(hash, replace) { cameFrom = true; if (replace) { history.replaceState(null, '', hash); route() } else if (location.hash === hash || (!hash && !location.hash)) route(); else location.hash = hash }
+function route() {
+  const h = new URLSearchParams(location.hash.slice(1)); scrollTo(0, 0)
+  if (h.has('p')) item(h.get('p')); else if (h.has('q')) results(h.get('q')); else if (h.has('sources')) sources(); else home()
+}
+addEventListener('hashchange', route)
+document.getElementById('home').onclick = () => go('')
+document.getElementById('go-sources').onclick = () => go('#sources=1')
+main.addEventListener('click', e => { const b = e.target.closest('[data-code]'); if (b) go('#p=' + encodeURIComponent(b.dataset.code)) })
+main.addEventListener('submit', e => { e.preventDefault(); const q = new FormData(e.target).get('q').trim(); if (q) go('#q=' + encodeURIComponent(q)) })
+get('/api/about').then(a => { about = a; route() }).catch(() => { main.innerHTML = '<h2>The price file could not be read</h2><p>Close this window and run start.py again.</p>' })
+</script>
+</body>
+</html>

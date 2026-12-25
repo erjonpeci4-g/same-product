@@ -11,8 +11,11 @@ PIECES = 'kom|komada|kos|br|broja|broj|pcs|pranja|pranje|pr|tableta|tabl|tab|tbl
 NUMBER = r'(\d+(?:[.,]\d+)?)'
 MEASURE = '|'.join(sorted(UNITS, key=len, reverse=True))
 MANY = re.compile(rf'(\d+)\s*(?:x|х|\*|×|kom\s*x)\s*{NUMBER}\s*({MEASURE})(?![a-z])')
-ONE = re.compile(rf'(?<![\d.,]){NUMBER}\s*({MEASURE})(?![a-z])')
-COUNT = re.compile(rf'(?<![\d.,])(\d+)\s*(?:({PIECES})(?![a-z])|/1(?!\d))')
+ONE = re.compile(rf'(?<!\d)(?<!\d[.,]){NUMBER}\s*({MEASURE})(?![a-z])')
+COUNT = re.compile(rf'(?<!\d)(?<!\d[.,])(\d+)\s*(?:({PIECES})(?![a-z])|/1(?!\d))')
+
+DRAINED = re.compile(r'\((?:atg|om|oht|oh|ocm|neto ocj\.?)[^)]*\)')  # the weight without the brine, next to the full one
+LIDL = re.compile(r'^(\d+[.,]\d+) (g|ml) \(1 ?(kg|l)\)$')  # Lidl Croatia writes 0.2 kg as '0,2 g (1kg)'
 
 
 def plain(text):
@@ -21,7 +24,7 @@ def plain(text):
 
 def size(name, extra=''):
     """(total, unit, pieces): '2x200g' -> (400, 'g', 2), 'Sapun 90 g 4 kom' -> (90, 'g', 4). None where the name does not say."""
-    for text in (plain(name), plain(extra)):
+    for text in (DRAINED.sub(' ', plain(name)), LIDL.sub(r'\1 \3', plain(extra))):
         total = unit = pieces = None
         if m := MANY.search(text):
             unit, times = UNITS[m[3]]
@@ -42,7 +45,7 @@ def same_size(a, b):
     (ta, ua, pa), (tb, ub, pb) = a, b
     if ta and tb:
         if {ua, ub} == {'g', 'ml'}:  # ice cream, creams and yogurt are sold by weight here and by volume there
-            return 0 if abs(ta - tb) < 1e-6 else -1
+            return 0 if .8 < ta / tb < 1.25 else -1
         if abs(ta - tb) > .015 * max(ta, tb):
             return -1
         return -1 if pa and pb and pa != pb else 1

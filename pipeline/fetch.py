@@ -112,7 +112,8 @@ def hr(days):
         for chain, file in todo:
             info = inside.get(f'{chain}/{file}')
             if info is None:
-                failed('HR', day, chain, 'this shop is not in the archive')
+                if file == S.HR_FILES[0]:
+                    failed('HR', day, chain, 'this shop is not in the archive')
                 continue
             try:
                 save(RAW / 'HR' / day / f'{chain}.{file}.gz', web.member(info), a['url'], inside=info.filename, archive_updated=a['updated'])
