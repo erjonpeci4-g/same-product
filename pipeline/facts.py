@@ -1,11 +1,14 @@
-"""Product names and sizes from Open Food Facts and Open Beauty Facts, a second opinion next to what the shops write.
+"""Sizes from Open Food Facts and Open Beauty Facts: an outside check of the sizes we read from shop names.
 
-python -m pipeline.facts
+python -m pipeline.facts          asks for barcodes not asked before, then checks
+python -m pipeline.facts check    only the check
 100 barcodes per question, 10 questions a minute as their rules ask. Answers are kept, so only new barcodes are asked for.
-Their data is under the Open Database Licence (ODbL): the app keeps it in a table of its own and names the source.
+Their data is under the Open Database Licence (ODbL). It is only used for this check and is not in the app.
 """
-import json, sqlite3, time
+import json, sqlite3, sys, time
 from datetime import datetime
+
+from match.names import same_size, size
 
 from .fetch import RAW, curl
 from .publish import APP
@@ -48,5 +51,20 @@ def run():
     print(f'{len(have):,} barcodes asked, {sum(v is not None for v in have.values()):,} known')
 
 
+def check():
+    have, same, other = known(), 0, []
+    for code, name, ours in sqlite3.connect(APP).execute('SELECT code, name, size FROM product'):
+        x = have.get(code)
+        verdict = same_size(size(ours), size(x.get('quantity') or '')) if x else 0
+        same += verdict > 0
+        if verdict < 0:
+            other.append((code, name, ours, x['quantity'], x['site']))
+    n = same + len(other)
+    (KEEP.parent.parent / 'size_check.json').write_text(json.dumps(dict(compared=n, same=same, other=other), ensure_ascii=False, indent=0), encoding='utf-8')
+    print(f'{n:,} products have a size there too: {same / max(1, n):.1%} the same, {len(other)} different')
+
+
 if __name__ == '__main__':
-    run()
+    if sys.argv[1:] != ['check']:
+        run()
+    check()

@@ -4,7 +4,7 @@ python C:/Users/erjon/Projects/gpu.py same-product <python> -m match.apply    be
 python -m match.apply decide                                                   only the rules again, a few seconds
 Writes data/candidates.parquet (the best guess for every item) and data/matches.parquet (the sure ones, used by the app).
 """
-import json, sys, time
+import json, re, sys, time
 from collections import Counter
 
 import pyarrow as pa
@@ -82,6 +82,29 @@ def odd_word(name, there, counts):
     return None
 
 
+# Words that change what is in the pack. If only one side has one, it is another product.
+VARIANT = [r'\bbez\b|laktoz|\bfree\b', r'\bmini', r'\bkids|junior|\bdec|\bdje[ct]|\bdet', r'\bzero\b|\blight\b', r'integral|p[ua]*lnoz[aru]rnest', r'\bwhi?t|\bwh\b|izbel|izbjel', r'\bvid(ove)?\b|\bmix\b',
+           r'\bsuhi|\bdry\b|\bsuv', r'\bgel\b|dusgel', r'\bbalsam|\bbalzam|regener|kondicion|\bmaska', r'spelt|\bpir[ae]?\b', r'\bbio\b|\beko\b',
+           r'l[j]?esn|hazel|\bhaz\b', r'vanil|\bvan\b', r'banan', r'jagod|strawb', r'malin|raspb|himbe', r'kokos|cocon|coco\b', r'karamel|caramel', r'badem|almond', r'grozd|stafid|raisin', r'\bgold\b|zlat',
+           r'lim[ou]n|lemon|citr', r'kakao|cocoa|\bkak\b']
+WINE = re.compile(r'\bvino\b|merlo|kaberne|cabern|sardon|chardon|pinot|sovinj|sauvig|rakij|\b[cb]v\b|\brose\b.*\b7[05]0|muskat|misket|traminer|\bbrasno')
+NUMBERED = re.compile(r'(?:№|\bn[ro°º]?\.?|\bbr\.?|\bno\.?)\s*(\d+)')
+
+
+def variant(name, there):
+    """'Penne' and 'mini penne', or 'without egg' and 'with egg'. Shops shorten names, so most of the names there must agree."""
+    a, bs = plain(name), [plain(n) for n in there]
+    for v in VARIANT:
+        n = sum(bool(re.search(v, b)) for b in bs)
+        if re.search(v, a) and not n or not re.search(v, a) and n * 2 > len(bs):
+            return True
+    steps = [set(re.findall(r'(?<![\d.,+/x-])\b([1-5])\b(?![\d.,%/+x-])', t)) for t in (a, ' '.join(bs))]  # baby milk 1 is not baby milk 4
+    if all(steps) and not steps[0] & steps[1]:
+        return True
+    mine, theirs = set(NUMBERED.findall(a)), set().union(*(NUMBERED.findall(b) for b in bs))
+    return bool(mine and theirs and not mine & theirs)
+
+
 def judge(row, counts):
     """None when we are sure it is the same product, else the reason why not."""
     name, there = row['name'], row['there']
@@ -94,11 +117,15 @@ def judge(row, counts):
     if percents(name) and fat and not percents(name) & fat:
         return 'percent'
     if row['how'] == 'number':
-        return None if row['vector'] >= RULES['number'][row['chain']] else 'number reused'
+        return None if row['vector'] >= RULES['number'][row['chain']] and row['score'] >= RULES['number_score'] else 'number reused'
     if same_size(size(name), usual) == 0:  # 'Milka Oreo' without grams could be any of three packs
         return 'size not stated'
     if row['score'] < RULES['score'] or row['gap'] < RULES['gap']:
         return 'not sure'
+    if WINE.search(plain(name)):  # grape names and flour types: the maker is often left out
+        return 'maker unknown'
+    if variant(name, there):
+        return 'variant'
     return 'odd word' if odd_word(name, there, counts) else None
 
 

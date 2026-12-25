@@ -10,7 +10,8 @@ UNITS = {'kg': ('g', 1000), 'kgr': ('g', 1000), 'g': ('g', 1), 'gr': ('g', 1), '
 PIECES = 'kom|komada|kos|br|broja|broj|pcs|pranja|pranje|pr|tableta|tabl|tab|tbl|kapsula|kaps|kesica|vrecica|vr|pak|izpiranija|praneta|pranija|listica|rola|roli'
 NUMBER = r'(\d+(?:[.,]\d+)?)'
 MEASURE = '|'.join(sorted(UNITS, key=len, reverse=True))
-MANY = re.compile(rf'(\d+)\s*(?:x|х|\*|×|kom\s*x)\s*{NUMBER}\s*({MEASURE})(?![a-z])')
+# plain() turns the Cyrillic х into h, so '2х75мл' arrives here as '2h75ml'
+MANY = re.compile(rf'(\d+)\s*(?:x|h|\*|×|kom\s*x)\s*{NUMBER}\s*({MEASURE})(?![a-z])')
 ONE = re.compile(rf'(?<!\d)(?<!\d[.,]){NUMBER}\s*({MEASURE})(?![a-z])')
 COUNT = re.compile(rf'(?<!\d)(?<!\d[.,])(\d+)\s*(?:({PIECES})(?![a-z])|/1(?!\d))')
 

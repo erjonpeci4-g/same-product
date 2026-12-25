@@ -4,7 +4,7 @@ from match.names import percents, plain, same_size, size
 
 
 @pytest.mark.parametrize('name,want', [
-    ('Milka Oreo 100 g', (100, 'g', None)), ('МЛЯКО ПРЯСНО 3% 1Л', (1000, 'ml', None)), ('Mleko 2x200g', (400, 'g', 2)),
+    ('Milka Oreo 100 g', (100, 'g', None)), ('МЛЯКО ПРЯСНО 3% 1Л', (1000, 'ml', None)), ('Mleko 2x200g', (400, 'g', 2)), ('ПАСТА 2Х75МЛ', (150, 'ml', 2)),
     ('Sapun 90 g 4 kom', (90, 'g', 4)), ('Pivo 5% 0,5 l limenka', (500, 'ml', None)), ('Kapi PRIŠ.15mL', (15, 'ml', None)),
     ('Vino 0.75L', (750, 'ml', None)), ('Kruh', (None, None, None)), ('Pampers vel. 4 52kom', (None, None, 52)),
 ])
