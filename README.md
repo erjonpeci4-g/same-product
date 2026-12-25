@@ -26,7 +26,7 @@ One command: download, check, keep the history, match, publish. Run it as often 
 
 ## Good to know
 - Prices are normal shelf prices with tax. Sale prices are shown but not compared.
-- Bulgarian lists have no barcodes, so most of those items are matched by name and size. Each shop row in the app says how.
+- Most Bulgarian lists have no barcodes. Those items are matched by name and size, and only shown when the match is sure: 150 of 160 checked were clearly right, 3 wrong, 7 unclear. An AI model did that check. Each shop row in the app says how it was matched.
 - There are no public price lists for Kosovo that I could find.
 - The data belongs to its sources. Terms are in [PLAN.md](PLAN.md). The Croatian archive is for non-commercial use.
 

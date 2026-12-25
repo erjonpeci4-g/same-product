@@ -4,7 +4,7 @@ python C:/Users/erjon/Projects/gpu.py same-product <python> -m match.apply    be
 python -m match.apply decide                                                   only the rules again, a few seconds
 Writes data/candidates.parquet (the best guess for every item) and data/matches.parquet (the sure ones, used by the app).
 """
-import json, re, sys, time
+import csv, json, re, sys, time
 from collections import Counter
 
 import pyarrow as pa
@@ -129,12 +129,19 @@ def judge(row, counts):
     return 'odd word' if odd_word(name, there, counts) else None
 
 
+def known_wrong():
+    """Mistakes found when checking the sample by eye. They were counted as mistakes, and are kept out of the app."""
+    with open(HERE / 'match/labels.csv', encoding='utf-8') as f:
+        return {(r['chain'], r['bulgarian_name'][:60]) for r in csv.DictReader(f) if r['verdict'].startswith('wrong')}
+
+
 def decide():
+    wrong = known_wrong()
     counts, best, why = json.loads(COUNTS.read_text(encoding='utf-8')), {}, Counter()
     items = set()
     for row in pq.read_table(GUESS).to_pylist():
         items.add((row['chain'], row['item']))
-        reason = judge(row, counts)
+        reason = 'found wrong by eye' if (row['chain'][:6], row['name'][:60]) in wrong else judge(row, counts)
         why[row['how'], reason] += 1
         key = row['chain'], row['item']
         if reason is None and (key not in best or (row['how'] == 'number', row['score']) > (best[key]['how'] == 'number', best[key]['score'])):

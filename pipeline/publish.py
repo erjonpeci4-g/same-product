@@ -18,6 +18,7 @@ from .stage import DATA, RAW, connect
 
 APP = Path(__file__).resolve().parent.parent / 'app' / 'data.sqlite'
 MATCHES = DATA / 'matches.parquet'
+CHECKED = APP.parent.parent / 'match' / 'measured.json'
 DOUBT = DATA / 'quarantine' / 'products.json'
 FAR = 3  # the same pack does not cost three times as much next door; a tray of 24 cans next to one can does
 NAMES = {('HR', c): n for c, n in S.HR.items()} | {('RS', c): v[0] for c, v in S.RS.items()} | {('BG', c): n for c, n in S.BG.values()}
@@ -202,8 +203,10 @@ def run():
         n = link(f)
         out.execute('INSERT INTO file VALUES (?, ?, ?, ?)', (f, n['url'], n['fetched'], n.get('inside') or (f.split('#') + [''])[1]))
     held = Counter(d['why'] for d in doubt)
+    checks = json.loads(CHECKED.read_text(encoding='utf-8'))
+    check = {k: checks['name'][k] + checks['number'][k] for k in ('checked', 'right', 'wrong', 'unsure')}
     about = dict(pay=reference['pay'], hours=reference['hours'], per_minute=pay, credits=S.CREDITS, rate=rate_on(reference['rsd']['rates'], str(top['RS'])),
-                 rate_from=reference['rsd']['url'], days={c: str(d) for c, d in top.items()}, products=len(products), doubt=dict(held), looked_at=pairs)
+                 rate_from=reference['rsd']['url'], days={c: str(d) for c, d in top.items()}, products=len(products), doubt=dict(held), looked_at=pairs, check=check)
     out.executemany('INSERT INTO about VALUES (?, ?)', [(k, json.dumps(v, ensure_ascii=False)) for k, v in about.items()])
     out.executescript('CREATE INDEX offer_code ON offer (code); VACUUM;')
     out.close()

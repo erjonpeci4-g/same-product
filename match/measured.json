@@ -1,0 +1,29 @@
+{
+ "name": {
+  "checked": 120,
+  "right": 112,
+  "unsure": 5,
+  "wrong": 3,
+  "share_right": 0.933,
+  "low": 0.874,
+  "high": 0.966
+ },
+ "number": {
+  "checked": 40,
+  "right": 38,
+  "unsure": 2,
+  "wrong": 0,
+  "share_right": 0.95,
+  "low": 0.835,
+  "high": 0.986
+ },
+ "spelling only": {
+  "checked": 61,
+  "right": 50,
+  "unsure": 3,
+  "wrong": 8,
+  "share_right": 0.82,
+  "low": 0.705,
+  "high": 0.896
+ }
+}

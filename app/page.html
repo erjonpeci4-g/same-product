@@ -92,7 +92,9 @@ tbody:first-of-type tr.land th { border-top: 1px solid #dcdfe2 }
 footer { margin: 60px 0 40px; border-top: 1.5px solid var(--ink); padding-top: 14px; font-size: 15.5px }
 .wait { padding: 60px 0 }
 
+.short { display: none }
 @media (max-width: 720px) {
+  .short { display: inline } .long { display: none }
   main, header { padding-left: 16px; padding-right: 16px }
   .shelf { grid-template-columns: 1fr; gap: 0; padding: 14px 10px; margin-top: 18px }
   .shelf::before { top: 0; height: 100% }
@@ -124,7 +126,7 @@ footer { margin: 60px 0 40px; border-top: 1.5px solid var(--ink); padding-top: 1
 const LAND = { HR: 'Croatia', RS: 'Serbia', BG: 'Bulgaria' }, KEYS = ['HR', 'RS', 'BG']
 const EXAMPLES = [
   { code: '7622210194046', label: 'Milka Oreo, 100 g' }, { code: '5449000054227', label: 'Coca-Cola, 1 l' }, { code: '8076800195057', label: 'Barilla spaghetti, 500 g' },
-  { code: '8711000521106', label: 'Jacobs instant coffee, 200 g' }]
+  { code: '7614500010013', label: 'Toblerone, 100 g' }]
 const main = document.getElementById('main')
 let about, unit = 'price'
 
@@ -165,7 +167,7 @@ function sentence(p) {
   if (r < 1.03) return `It ${unit === 'price' ? 'costs' : 'takes'} about the same in ${has.map(c => LAND[c]).join(' and ')}.`
   const more = r >= 1.95 ? `${r.toFixed(1)} times as much` : `${Math.round((r - 1) * 100)}% more`
   return unit === 'price' ? `In ${LAND[hi]} the same pack costs ${more} than in ${LAND[lo]}.`
-    : `Someone on average pay in ${LAND[hi]} works ${r >= 1.95 ? `${r.toFixed(1)} times as long` : `${Math.round((r - 1) * 100)}% longer`} for it than in ${LAND[lo]}.`
+    : `Someone on average pay in ${LAND[hi]} works ${r >= 1.95 ? `${r.toFixed(1)} times as long` : `${Math.round((r - 1) * 100)}% longer`} for it ${r >= 1.95 ? 'as' : 'than'} in ${LAND[lo]}.`
 }
 
 const L = ['0001101', '0011001', '0010011', '0111101', '0100011', '0110001', '0101111', '0111011', '0110111', '0001011']
@@ -189,7 +191,7 @@ function rows(items) {
 
 const searchbox = (q = '') => `<form id="search"><input name="q" value="${esc(q)}" placeholder="Name or barcode" aria-label="Product name or barcode" autocomplete="off"><button class="btn main">Compare</button></form>`
 
-const HEAD = f => Math.abs(f.price - 1) < .05 ? 'Croatia and Serbia: nearly the same prices, not the same pay' : `Croatia and Serbia: ${f.price > 1 ? 'higher' : 'lower'} prices, but higher pay too`
+const HEAD = f => Math.abs(f.price - 1) < .05 ? 'Croatia and Serbia: similar prices overall, very different pay' : `Croatia and Serbia: ${f.price > 1 ? 'higher' : 'lower'} prices, but higher pay too`
 
 async function home() {
   const f = about.finding
@@ -274,7 +276,7 @@ function shops(p) {
   return KEYS.filter(c => p[c.toLowerCase()]).map(c => `<tbody><tr class="land"><th colspan="5">${LAND[c]}</th></tr>` + p.offers.map((o, i) => o.country !== c ? '' : `
     <tr><td><b style="font-weight:600">${esc(o.shop)}</b></td><td class="num">${o.euro ? euro(o.euro) : '<span class="soft">–</span>'}${o.currency === 'RSD' && o.price ? `<br><span class="soft">${o.price.toFixed(2)} din.</span>` : ''}</td>
       <td class="num">${o.promo_euro && !(o.promo_euro >= o.euro && o.euro) ? `<span class="sale">${euro(o.promo_euro)}</span>` : ''}</td><td class="there">${esc(o.name)}</td>
-      <td><button class="proof" data-proof="${i}" aria-expanded="false">Show source</button></td></tr>
+      <td><button class="proof" data-proof="${i}" aria-expanded="false"><span class="long">Show source</span><span class="short">Source</span></button></td></tr>
     <tr class="proofbox" id="proof${i}" hidden><td colspan="5"><p>“${esc(o.name)}”. ${HOW[o.how]}${o.euro ? '' : ' On sale: this list then hides the normal price, so it does not count above.'}</p>
       <p>${o.stores > 1 ? `Most common of ${o.stores.toLocaleString('en')} listed prices in this chain${o.highest > o.lowest ? `, which run from ${o.lowest.toFixed(2)} to ${o.highest.toFixed(2)} ${o.currency === 'RSD' ? 'din.' : '€'} with sales` : ''}.` : 'The chain lists one price.'}</p>
       <p>${o.line ? `Row ${o.line.toLocaleString('en')} of` : 'From'} ${esc((o.inside || o.file).split('/').pop() === 'prices.csv' ? o.inside : o.inside || 'the price list')}, list of ${day(o.day)}, downloaded ${day(o.fetched.slice(0, 10))}. <a href="${esc(o.url)}" rel="noreferrer">Open the file</a></p></td></tr>`).join('') + '</tbody>').join('')
@@ -292,7 +294,7 @@ async function item(code) {
       ${chart(p)}
       <h2>In every shop</h2><div class="wide"><table><thead><tr><th>Shop</th><th class="num">Price</th><th class="num">On sale</th><th class="there">Name on their list</th><th></th></tr></thead>${shops(p)}</table></div>${foot()}`
     document.getElementById('back').onclick = () => history.length > 1 && cameFrom ? history.back() : go('')
-    main.querySelectorAll('[data-proof]').forEach(b => b.onclick = () => { const x = document.getElementById('proof' + b.dataset.proof); x.hidden = !x.hidden; b.textContent = x.hidden ? 'Show source' : 'Hide source'; b.setAttribute('aria-expanded', !x.hidden) })
+    main.querySelectorAll('[data-proof]').forEach(b => b.onclick = () => { const x = document.getElementById('proof' + b.dataset.proof); x.hidden = !x.hidden; b.querySelector('.long').textContent = x.hidden ? 'Show source' : 'Hide source'; b.querySelector('.short').textContent = x.hidden ? 'Source' : 'Hide'; b.setAttribute('aria-expanded', !x.hidden) })
     readChart(p); wire(draw)
   }
   draw()
@@ -309,10 +311,10 @@ async function sources() {
     <h2>Kosovo</h2><p>We found no public price lists for shops in Kosovo, so it is not here.</p>
     <h2>What we leave out</h2>
     <p>Lists that fail a check are held back, for example three Bulgarian chains that still sent leva on the first day of the euro, or a file named after one shop with another shop’s prices inside.</p>
-    <p>Of ${about.looked_at.toLocaleString('en')} products found in two countries, ${Object.values(d).reduce((a, b) => a + b, 0).toLocaleString('en')} are not shown: shops disagree about the size of ${d.size || 0}, and the prices of ${d.price || 0} are too far apart to be the same pack, and ${d.sale || 0} are only shown at a sale price in one country.</p>
+    <p>Of ${about.looked_at.toLocaleString('en')} products found in two countries, ${Object.values(d).reduce((a, b) => a + b, 0).toLocaleString('en')} are not shown: shops disagree about the size of ${d.size || 0}, the prices of ${d.price || 0} are too far apart to be the same pack, and ${(d.sale || 0).toLocaleString('en')} are only shown at a sale price in one country.</p>
     <h2>How to read a price</h2>
     <p>The price is the normal shelf price with tax, not the sale price. Croatian lists hide the normal price while an item is on sale, so that shop does not count until the sale ends. For a chain it is the price most of its shops ask. For a country it is the middle one of its chains. Loyalty card prices are not in the lists. Bottle deposits may or may not be included.</p>
-    <p>Bulgarian lists have no barcodes. There we match by name and size, and show only the ones we are sure of. Each shop row says how it was matched.</p>
+    <p>Most Bulgarian lists have no barcodes. There we match by name and size, or by the number a chain like dm uses in every country, and show only the ones we are sure of. In a random check of ${about.check.checked} such matches, ${about.check.right} were clearly right, ${about.check.wrong} were wrong and ${about.check.unsure} could not be told. An AI model did that check, not a person. Each shop row says how it was matched.</p>
     <p>Pay: ${KEYS.map(k => `<a href="${about.pay[k].url}" rel="noreferrer">${esc(about.pay[k].office)}</a>`).join(', ')}. One euro is ${about.rate.toFixed(2)} dinars (<a href="${about.rate_from.replace(/&/g, '&amp;')}" rel="noreferrer">Eurostat</a>).</p>${foot()}`
   document.getElementById('back').onclick = () => cameFrom ? history.back() : go('')
 }
