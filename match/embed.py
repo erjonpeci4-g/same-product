@@ -39,7 +39,7 @@ def run():
         return
     tok = AutoTokenizer.from_pretrained(MODEL, padding_side='left')
     model = AutoModel.from_pretrained(MODEL, dtype=torch.float16).cuda().eval()
-    out, t, batch = np.zeros((len(todo), DIM), np.float16), time.time(), 256
+    out, t, batch = np.zeros((len(todo), DIM), np.float16), time.time(), 128
     with torch.inference_mode():
         for i in range(0, len(todo), batch):
             x = tok([n[:160] for n in todo[i:i + batch]], padding=True, truncation=True, max_length=64, return_tensors='pt').to('cuda')

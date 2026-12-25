@@ -69,7 +69,8 @@ def search(cat, queries, k=20, block=512):
         close = q_s[i:i + block] @ base_s.T
         for j in range(near.shape[0]):
             row = close.getrow(j)
-            top = row.indices[np.argsort(-row.data)[:k * 2]]
+            keep = np.argpartition(-row.data, 2 * k)[:2 * k] if row.nnz > 2 * k else np.arange(row.nnz)
+            top = row.indices[keep[np.argsort(-row.data[keep])]]
             found = {}
             for flat in np.concatenate([near[j], top]):
                 found.setdefault(int(cat.owner[flat]), []).append(int(flat))

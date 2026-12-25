@@ -106,7 +106,7 @@ footer { margin: 60px 0 40px; border-top: 1.5px solid var(--ink); padding-top: 1
   .list .p { font-size: 20px; padding: 5px 4px }
   .listhead span { padding-right: 4px; font-size: 14px }
   th, td { padding: 9px 10px }
-  form { flex-wrap: wrap } form .btn { flex: 1 }
+  form { flex-wrap: wrap } form input { flex: 1 1 100% } form .btn { flex: 1 }
   .there { display: none }
   .home { white-space: nowrap }
   header { gap: 14px } header .btn { font-size: 15px; padding: 7px 10px; line-height: 1.2 }
@@ -302,7 +302,7 @@ async function sources() {
   const s = await get('/api/sources'), c = about.credits, d = about.doubt
   main.innerHTML = `<div class="bar" style="margin-top:10px"><button class="btn" id="back">Back</button></div>
     <h1>Where the numbers come from</h1>
-    <p>Shops in these countries must publish their price lists. We read them as they are, before anyone rounds or picks.</p>
+    <p>Shops in these countries must publish their price lists.</p>
     ${KEYS.map(k => `<h2>${LAND[k]}</h2><p><a href="${c[k].url}" rel="noreferrer">${esc(c[k].name)}</a>. ${esc(c[k].terms)}</p>
       <div class="wide"><table><thead><tr><th>Shop</th><th>Newest list</th><th class="num">Items today</th><th class="num">With barcode</th><th class="num">Lists kept</th><th class="num">Held back</th></tr></thead><tbody>
       ${s.filter(x => x.country === k).map(x => `<tr><td>${esc(x.shop)}</td><td>${day(x.last)}${x.late > 3 ? `, ${x.late} days old` : ''}</td><td class="num">${x.items.toLocaleString('en')}</td><td class="num">${Math.round(x.coded / x.items * 100)}%</td><td class="num">${x.days}</td><td class="num">${x.held || ''}</td></tr>`).join('')}</tbody></table></div>`).join('')}

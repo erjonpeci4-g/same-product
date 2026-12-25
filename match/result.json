@@ -1,0 +1,52 @@
+{
+ "dev": {
+  "items": 1336,
+  "in_catalogue": 155,
+  "spelling": {
+   "first_is_right": 0.3032258064516129,
+   "recall_at_90": 0,
+   "recall_at_80": 0,
+   "score_at_90": null,
+   "score_at_80": null
+  },
+  "vector": {
+   "first_is_right": 0.3032258064516129,
+   "recall_at_90": 0,
+   "recall_at_80": 0,
+   "score_at_90": null,
+   "score_at_80": null
+  },
+  "model": {
+   "first_is_right": 0.6580645161290323,
+   "recall_at_90": 0,
+   "recall_at_80": 0,
+   "score_at_90": null,
+   "score_at_80": null
+  }
+ },
+ "test": {
+  "items": 1336,
+  "in_catalogue": 168,
+  "spelling": {
+   "first_is_right": 0.3273809523809524,
+   "recall_at_90": 0,
+   "recall_at_80": 0,
+   "score_at_90": null,
+   "score_at_80": null
+  },
+  "vector": {
+   "first_is_right": 0.24404761904761904,
+   "recall_at_90": 0,
+   "recall_at_80": 0,
+   "score_at_90": null,
+   "score_at_80": null
+  },
+  "model": {
+   "first_is_right": 0.4226190476190476,
+   "recall_at_90": 0,
+   "recall_at_80": 0,
+   "score_at_90": null,
+   "score_at_80": null
+  }
+ }
+}
