@@ -15,8 +15,16 @@ from .fetch import RAW
 
 DATA = RAW.parent
 STAGE, QUARANTINE, TMP = DATA / 'stage', DATA / 'quarantine', DATA / 'tmp'
-CODE = hashlib.sha256(b''.join(p.read_bytes() for p in sorted(Path(__file__).parent.rglob('*.py'))
-                               if p.name in ('stage.py', 'barcode.py') or p.parent.name == 'adapters')).hexdigest()[:12]
+HERE = Path(__file__).parent
+
+
+def code(reader):
+    """Changes when the code that reads a country changes, so only that country is read again."""
+    parts = [HERE / 'stage.py', HERE / 'barcode.py', HERE / 'adapters/__init__.py', HERE / f'adapters/{reader}.py']
+    return hashlib.sha256(b''.join(p.read_bytes() for p in parts)).hexdigest()[:12]
+
+
+CODE = {'HR': code('croatia'), 'RS': code('serbia'), 'BG': code('bulgaria')}
 LIMIT = {'EUR': 2000, 'BGN': 4000, 'RSD': 240000}
 
 # Why a row is not used. The first reason that fits is written down with it.
@@ -41,7 +49,7 @@ def daily(db, country, chain, day, raw, currency, read):
     no_barcode = country == 'BG' and chain not in S.BG_BARCODES
     out = STAGE / country / day / f'{chain}.parquet'
     note = out.with_suffix('.json')
-    key = CODE + raw['sha256'][:16]
+    key = CODE[country] + raw['sha256'][:16]
     if note.exists() and json.loads(note.read_text(encoding='utf-8'))['key'] == key:
         return None
     out.parent.mkdir(parents=True, exist_ok=True)

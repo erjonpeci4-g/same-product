@@ -49,7 +49,7 @@ def product(code):
     found = ask(f'SELECT {CARD} FROM product WHERE code = ?', code)
     if not found:
         return None
-    offers = ask('''SELECT o.*, f.url, f.fetched, f.inside FROM offer o LEFT JOIN file f ON f.name = o.file WHERE code = ? ORDER BY country, euro''', code)
+    offers = ask('''SELECT o.*, f.url, f.fetched, f.inside FROM offer o LEFT JOIN file f ON f.name = o.file WHERE code = ? ORDER BY country, coalesce(euro, promo_euro)''', code)
     past = {r['country']: json.loads(r['points']) for r in ask('SELECT country, points FROM past WHERE code = ?', code)}
     return found[0] | dict(offers=offers, past=past)
 
@@ -58,7 +58,7 @@ def gaps(shelf, dear):
     """The widest gaps between Croatia and Serbia. Only goods that at least three shops in both countries sell, so one odd price cannot win."""
     a, b = ('hr', 'rs') if dear != 'RS' else ('rs', 'hr')
     return ask(f'''SELECT {', '.join('p.' + c for c in CARD.split(', '))} FROM product p WHERE hr AND rs AND {a} > {b} AND (? = '' OR shelf = ?)
-        AND (SELECT count(*) FROM offer o WHERE o.code = p.code AND country = 'HR') >= 3 AND (SELECT count(*) FROM offer o WHERE o.code = p.code AND country = 'RS') >= 3
+        AND (SELECT count(*) FROM offer o WHERE o.code = p.code AND country = 'HR' AND euro) >= 3 AND (SELECT count(*) FROM offer o WHERE o.code = p.code AND country = 'RS' AND euro) >= 3
         ORDER BY {a} / {b} DESC LIMIT 12''', shelf, shelf)
 
 

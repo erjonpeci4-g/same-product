@@ -23,7 +23,7 @@ header { display: flex; align-items: center; gap: 24px; padding-top: 22px; paddi
 header nav { margin-left: auto; display: flex; gap: 8px }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
 
-h1 { font: 600 clamp(38px, 6vw, 62px)/1.02 Tag; margin: 26px 0 18px; max-width: 17ch; text-wrap: balance }
+h1 { font: 600 clamp(38px, 6vw, 62px)/1.02 Tag; margin: 22px 0 14px; max-width: 22ch; text-wrap: balance }
 h2 { font: 600 27px/1.1 Tag; margin: 44px 0 12px }
 p { max-width: 64ch; margin: 0 0 12px }
 .soft { color: var(--soft) }
@@ -107,7 +107,9 @@ footer { margin: 60px 0 40px; border-top: 1.5px solid var(--ink); padding-top: 1
   .listhead span { padding-right: 4px; font-size: 14px }
   th, td { padding: 9px 10px }
   form { flex-wrap: wrap } form .btn { flex: 1 }
-  .there { min-width: 170px }
+  .there { display: none }
+  .home { white-space: nowrap }
+  header { gap: 14px } header .btn { font-size: 15px; padding: 7px 10px; line-height: 1.2 }
 }
 @media (prefers-reduced-motion: no-preference) { .label { transition: background .18s } }
 </style>
@@ -120,7 +122,9 @@ footer { margin: 60px 0 40px; border-top: 1.5px solid var(--ink); padding-top: 1
 <main id="main"><p class="wait">Loading…</p></main>
 <script>
 const LAND = { HR: 'Croatia', RS: 'Serbia', BG: 'Bulgaria' }, KEYS = ['HR', 'RS', 'BG']
-const EXAMPLES = /*EXAMPLES*/[]/*END*/
+const EXAMPLES = [
+  { code: '7622210194046', label: 'Milka Oreo, 100 g' }, { code: '5449000054227', label: 'Coca-Cola, 1 l' }, { code: '8076800195057', label: 'Barilla spaghetti, 500 g' },
+  { code: '8711000521106', label: 'Jacobs instant coffee, 200 g' }]
 const main = document.getElementById('main')
 let about, unit = 'price'
 
@@ -133,7 +137,6 @@ const minutes = (v, c) => v / about.per_minute[c]
 const lasts = m => m < 1 ? `${Math.round(m * 60)} s` : m < 60 ? `${Math.round(m)} min` : `${Math.floor(m / 60)} h ${Math.round(m % 60)} min`
 const value = (v, c) => unit === 'price' ? v : minutes(v, c)
 const show = (v, c) => unit === 'price' ? euro(v) : lasts(minutes(v, c))
-const lower = p => p[Object.keys(p).reduce((a, b) => p[b] < p[a] ? b : a)]
 const cheapest = (item, how) => { const has = KEYS.filter(c => item[c.toLowerCase()]); return has.reduce((a, b) => how(item[b.toLowerCase()], b) < how(item[a.toLowerCase()], a) ? b : a) }
 
 function big(v, c) {
@@ -149,10 +152,10 @@ const toggle = () => `<div class="switch" role="group" aria-label="Show">
 function labels(p) {
   const best = cheapest(p, value)
   return KEYS.map(c => {
-    const v = p[c.toLowerCase()], offers = (p.offers || []).filter(o => o.country === c)
+    const v = p[c.toLowerCase()], offers = (p.offers || []).filter(o => o.country === c && o.euro)
     if (!v) return `<div class="label none"><div class="where">${LAND[c]}</div><div class="foot">Not found in the shops we read here.</div></div>`
     return `<div class="label ${c === best ? 'cheap' : ''}"><div class="where"><span>${LAND[c]}</span></div>${big(v, c)}
-      <div class="foot">${unit === 'price' ? (offers.length > 1 ? `Middle price of ${offers.length} shop chains` : `Price at ${esc(offers[0]?.shop)}`) : `of average work pays for it`}<br>${day(offers[0]?.day || about.days[c])}</div></div>`
+      <div class="foot">${unit === 'price' ? (offers.length > 1 ? `Middle price of ${offers.length} shop chains` : `Price at ${esc(offers[0]?.shop)}`) : 'at average pay'}<br>${day(offers[0]?.day || about.days[c])}</div></div>`
   }).join('')
 }
 
@@ -186,19 +189,26 @@ function rows(items) {
 
 const searchbox = (q = '') => `<form id="search"><input name="q" value="${esc(q)}" placeholder="Name or barcode" aria-label="Product name or barcode" autocomplete="off"><button class="btn main">Compare</button></form>`
 
+const HEAD = f => Math.abs(f.price - 1) < .05 ? 'Croatia and Serbia: nearly the same prices, not the same pay' : `Croatia and Serbia: ${f.price > 1 ? 'higher' : 'lower'} prices, but higher pay too`
+
 async function home() {
   const f = about.finding
   main.innerHTML = `<h1>What does the same product cost across the border?</h1>
     <p class="soft">Same barcode, same size, in the supermarkets of Croatia, Serbia and Bulgaria.</p>
     ${searchbox()}
     <div class="examples"><span class="soft">Use an example</span>${EXAMPLES.map(e => `<button class="btn" data-code="${e.code}">${esc(e.label)}</button>`).join('')}</div>
-    <h2>Croatia and Serbia: nearly the same prices, not the same pay</h2>
+    <div id="live"></div>
+    <h2>${HEAD(f)}</h2>
     <p>${f.products.toLocaleString('en')} products are on the shelves of both. The typical one costs ${Math.abs(f.price - 1) < .01 ? 'the same' : `${Math.round(Math.abs(f.price - 1) * 100)}% ${f.price > 1 ? 'more' : 'less'} in Croatia`},
       but at average pay it takes ${Math.round((f.work - 1) * 100)}% longer to earn in Serbia.</p>
     <h2>Biggest gaps right now</h2>
     <div class="bar" id="gapbar"><div class="switch" role="group" aria-label="Where it is dearer"><button data-dear="HR" aria-pressed="true">Dearer in Croatia</button><button data-dear="RS" aria-pressed="false">Dearer in Serbia</button></div>
       <select class="btn" id="shelfpick" aria-label="Kind of product"><option value="">All products</option>${about.shelves.map(s => `<option>${esc(s)}</option>`).join('')}</select></div>
     <div id="gaps" style="margin-top:14px"></div>${foot()}`
+  get('/api/product?code=' + EXAMPLES[0].code).then(p => {
+    unit = 'price'
+    document.getElementById('live').innerHTML = `<div class="shelf" style="margin-bottom:0">${labels(p)}</div><p class="bar">${esc(EXAMPLES[0].label)}, today. <button class="proof" data-code="${p.code}">See every shop</button></p>`
+  })
   let dear = 'HR'
   const fill = async () => {
     unit = 'price'
@@ -224,7 +234,7 @@ async function results(q) {
 }
 
 function chart(p) {
-  const W = 1000, H = 300, l = 52, r = 92, t = 16, b = 32
+  const small = innerWidth <= 720, W = small ? 380 : 1000, H = small ? 240 : 300, l = 42, r = 78, t = 16, b = 32
   const lines = KEYS.filter(c => p.past[c]?.length > 1).map(c => ({ c, pts: p.past[c].map(([d, v]) => [+new Date(d + 'T12:00'), value(v, c), d]) }))
   if (!lines.length) return ''
   const xs = lines.flatMap(x => x.pts.map(q => q[0])), x0 = Math.min(...xs), x1 = Math.max(...xs), top = Math.max(...lines.flatMap(x => x.pts.map(q => q[1]))) * 1.12
@@ -232,7 +242,7 @@ function chart(p) {
   const step = [.1, .2, .5, 1, 2, 5, 10, 20, 30, 60, 120].find(s => top / s <= 5) || top / 4
   let g = ''
   for (let v = 0; v <= top; v += step) g += `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dcdfe2"/><text x="${l - 8}" y="${Y(v) + 5}" text-anchor="end">${unit === 'price' ? v.toFixed(step < 1 ? 2 : 0) : Math.round(v)}</text>`
-  const days = [...new Set(lines.flatMap(x => x.pts.map(q => q[2])))].sort().filter(d => d.endsWith('-01')), every = Math.ceil(days.length / 7)
+  const days = [...new Set(lines.flatMap(x => x.pts.map(q => q[2])))].sort().filter(d => d.endsWith('-01')), every = Math.ceil(days.length / (small ? 3 : 7))
   days.filter((_, i) => (days.length - 1 - i) % every === 0).forEach(d => g += `<text x="${X(+new Date(d + 'T12:00'))}" y="${H - 8}" text-anchor="middle">${month(d)}</text>`)
   const ends = lines.map(x => ({ c: x.c, y: Y(x.pts.at(-1)[1]) })).sort((a, b) => a.y - b.y)
   ends.forEach((e, i) => { if (i && e.y - ends[i - 1].y < 17) e.y = ends[i - 1].y + 17 })
@@ -248,10 +258,11 @@ function chart(p) {
 
 function readChart(p) {
   const plot = document.getElementById('plot'); if (!plot) return
+  const W = innerWidth <= 720 ? 380 : 1000
   const all = [...new Set(KEYS.flatMap(c => (p.past[c] || []).map(q => q[0])))].sort(), x0 = +new Date(all[0] + 'T12:00'), x1 = +new Date(all.at(-1) + 'T12:00')
   plot.onpointermove = e => {
-    const box = plot.getBoundingClientRect(), at = x0 + ((e.clientX - box.left) / box.width * 1000 - 52) / (1000 - 144) * (x1 - x0)
-    const d = all.reduce((a, b) => Math.abs(new Date(b + 'T12:00') - at) < Math.abs(new Date(a + 'T12:00') - at) ? b : a), x = 52 + (new Date(d + 'T12:00') - x0) / (x1 - x0) * 856
+    const box = plot.getBoundingClientRect(), at = x0 + ((e.clientX - box.left) / box.width * W - 42) / (W - 120) * (x1 - x0)
+    const d = all.reduce((a, b) => Math.abs(new Date(b + 'T12:00') - at) < Math.abs(new Date(a + 'T12:00') - at) ? b : a), x = 42 + (new Date(d + 'T12:00') - x0) / (x1 - x0) * (W - 120)
     const cur = document.getElementById('cur'); cur.setAttribute('x1', x); cur.setAttribute('x2', x); cur.setAttribute('visibility', 'visible')
     document.getElementById('read').textContent = `${day(d)}: ` + KEYS.map(c => { const q = (p.past[c] || []).find(q => q[0] === d); return q && `${LAND[c]} ${show(q[1], c)}` }).filter(Boolean).join(', ')
   }
@@ -261,10 +272,10 @@ const HOW = { barcode: 'Same barcode.', number: 'No barcode published. Matched b
 
 function shops(p) {
   return KEYS.filter(c => p[c.toLowerCase()]).map(c => `<tbody><tr class="land"><th colspan="5">${LAND[c]}</th></tr>` + p.offers.map((o, i) => o.country !== c ? '' : `
-    <tr><td><b style="font-weight:600">${esc(o.shop)}</b></td><td class="num">${euro(o.euro)}${o.currency === 'RSD' && o.price ? `<br><span class="soft">${o.price.toFixed(2)} din.</span>` : ''}</td>
-      <td class="num">${o.promo_euro && o.promo_euro < o.euro ? `<span class="sale">${euro(o.promo_euro)}</span>` : ''}</td><td class="there">${esc(o.name)}</td>
+    <tr><td><b style="font-weight:600">${esc(o.shop)}</b></td><td class="num">${o.euro ? euro(o.euro) : '<span class="soft">–</span>'}${o.currency === 'RSD' && o.price ? `<br><span class="soft">${o.price.toFixed(2)} din.</span>` : ''}</td>
+      <td class="num">${o.promo_euro && !(o.promo_euro >= o.euro && o.euro) ? `<span class="sale">${euro(o.promo_euro)}</span>` : ''}</td><td class="there">${esc(o.name)}</td>
       <td><button class="proof" data-proof="${i}" aria-expanded="false">Show source</button></td></tr>
-    <tr class="proofbox" id="proof${i}" hidden><td colspan="5"><p>${HOW[o.how]}</p>
+    <tr class="proofbox" id="proof${i}" hidden><td colspan="5"><p>“${esc(o.name)}”. ${HOW[o.how]}${o.euro ? '' : ' On sale: this list then hides the normal price, so it does not count above.'}</p>
       <p>${o.stores > 1 ? `Most common of ${o.stores.toLocaleString('en')} listed prices in this chain${o.highest > o.lowest ? `, which run from ${o.lowest.toFixed(2)} to ${o.highest.toFixed(2)} ${o.currency === 'RSD' ? 'din.' : '€'} with sales` : ''}.` : 'The chain lists one price.'}</p>
       <p>${o.line ? `Row ${o.line.toLocaleString('en')} of` : 'From'} ${esc((o.inside || o.file).split('/').pop() === 'prices.csv' ? o.inside : o.inside || 'the price list')}, list of ${day(o.day)}, downloaded ${day(o.fetched.slice(0, 10))}. <a href="${esc(o.url)}" rel="noreferrer">Open the file</a></p></td></tr>`).join('') + '</tbody>').join('')
 }
@@ -279,7 +290,7 @@ async function item(code) {
       <div class="bar" style="margin-top:4px">${toggle()}<p class="say" style="margin:0">${sentence(p)}</p></div>
       ${unit === 'work' ? `<p class="soft" style="margin-top:12px">Average monthly pay before tax: ${KEYS.map(c => `${LAND[c]} €${Math.round(about.pay[c].euro).toLocaleString('en')}`).join(', ')}, for 40 hours a week.</p>` : ''}
       ${chart(p)}
-      <h2>In every shop</h2><div class="wide"><table><thead><tr><th>Shop</th><th class="num">Price</th><th class="num">On sale</th><th>Name on their list</th><th></th></tr></thead>${shops(p)}</table></div>${foot()}`
+      <h2>In every shop</h2><div class="wide"><table><thead><tr><th>Shop</th><th class="num">Price</th><th class="num">On sale</th><th class="there">Name on their list</th><th></th></tr></thead>${shops(p)}</table></div>${foot()}`
     document.getElementById('back').onclick = () => history.length > 1 && cameFrom ? history.back() : go('')
     main.querySelectorAll('[data-proof]').forEach(b => b.onclick = () => { const x = document.getElementById('proof' + b.dataset.proof); x.hidden = !x.hidden; b.textContent = x.hidden ? 'Show source' : 'Hide source'; b.setAttribute('aria-expanded', !x.hidden) })
     readChart(p); wire(draw)
@@ -298,9 +309,9 @@ async function sources() {
     <h2>Kosovo</h2><p>We found no public price lists for shops in Kosovo, so it is not here.</p>
     <h2>What we leave out</h2>
     <p>Lists that fail a check are held back, for example three Bulgarian chains that still sent leva on the first day of the euro, or a file named after one shop with another shop’s prices inside.</p>
-    <p>Of ${about.looked_at.toLocaleString('en')} products found in two countries, ${Object.values(d).reduce((a, b) => a + b, 0).toLocaleString('en')} are not shown: shops disagree about the size of ${d.size || 0}, and the prices of ${d.price || 0} are too far apart to be the same pack.</p>
+    <p>Of ${about.looked_at.toLocaleString('en')} products found in two countries, ${Object.values(d).reduce((a, b) => a + b, 0).toLocaleString('en')} are not shown: shops disagree about the size of ${d.size || 0}, and the prices of ${d.price || 0} are too far apart to be the same pack, and ${d.sale || 0} are only shown at a sale price in one country.</p>
     <h2>How to read a price</h2>
-    <p>The price is the normal shelf price with tax, not the sale price. For a chain it is the price most of its shops ask. For a country it is the middle one of its chains. Loyalty card prices are not in the lists. Bottle deposits may or may not be included.</p>
+    <p>The price is the normal shelf price with tax, not the sale price. Croatian lists hide the normal price while an item is on sale, so that shop does not count until the sale ends. For a chain it is the price most of its shops ask. For a country it is the middle one of its chains. Loyalty card prices are not in the lists. Bottle deposits may or may not be included.</p>
     <p>Bulgarian lists have no barcodes. There we match by name and size, and show only the ones we are sure of. Each shop row says how it was matched.</p>
     <p>Pay: ${KEYS.map(k => `<a href="${about.pay[k].url}" rel="noreferrer">${esc(about.pay[k].office)}</a>`).join(', ')}. One euro is ${about.rate.toFixed(2)} dinars (<a href="${about.rate_from.replace(/&/g, '&amp;')}" rel="noreferrer">Eurostat</a>).</p>${foot()}`
   document.getElementById('back').onclick = () => cameFrom ? history.back() : go('')
@@ -312,7 +323,7 @@ function wire(draw) { main.querySelectorAll('[data-unit]').forEach(b => b.onclic
 let cameFrom = false
 function go(hash, replace) { cameFrom = true; if (replace) { history.replaceState(null, '', hash); route() } else if (location.hash === hash || (!hash && !location.hash)) route(); else location.hash = hash }
 function route() {
-  const h = new URLSearchParams(location.hash.slice(1)); scrollTo(0, 0)
+  const h = new URLSearchParams(location.hash.slice(1)); scrollTo(0, 0); if (h.has('show')) unit = h.get('show')
   if (h.has('p')) item(h.get('p')); else if (h.has('q')) results(h.get('q')); else if (h.has('sources')) sources(); else home()
 }
 addEventListener('hashchange', route)

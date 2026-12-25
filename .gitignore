@@ -5,3 +5,5 @@ models/
 dist/
 *.log
 .pytest_cache/
+app/data.sqlite
+app/data.part

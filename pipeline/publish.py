@@ -2,9 +2,9 @@
 
 python -m pipeline.publish
 A product goes in when shops in at least two countries sell it today. Doubtful ones are left out and counted:
-shops that disagree about the size, and prices too far apart to be the same pack.
+shops that disagree about the size, prices too far apart to be the same pack, and goods that a whole country only shows on sale.
 """
-import json, sqlite3, statistics, sys, time, zlib
+import json, re, sqlite3, statistics, sys, time, zlib
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -59,6 +59,17 @@ def say(amount, unit, pieces):
     return f'{text} ({pieces} pieces)' if pieces else text
 
 
+def nicest(names, brand):
+    """The easiest name to read among those the shops use: full words, not capitals, starting with the brand if one does."""
+    def ugly(n):
+        ws = re.findall(r'[^\W\d_]+\.?', n)
+        upper = sum(w.isupper() and len(w) > 2 for w in ws) / max(1, len(ws))
+        return (2 * upper + sum(w.endswith('.') for w in ws) + .5 * sum(len(w) < 3 for w in ws) + len(re.findall(r'[-/*()]\d*', n)) * .5
+                + abs(len(n) - 32) / 20 - (.7 if brand and plain(n).startswith(plain(brand)) else 0))
+    best = re.sub(r'\s+', ' ', min(sorted(set(names)), key=ugly)).strip()
+    return re.sub(r'[^\W\d_]{3,}', lambda m: m[0].capitalize(), best) if best.upper() == best or sum(w.isupper() for w in best.split()) > 2 else best
+
+
 def common(values):
     values = [v for v in values if v]
     return Counter(values).most_common(1)[0][0] if values else None
@@ -71,7 +82,6 @@ def judge(offers):
         o['said'] = size(o['name'], o['size'] if o['country'] == 'HR' else '')
     for c in {o['country'] for o in offers}:
         sizes[c] = common([o['said'] for o in offers if o['country'] == c and (o['said'][0] or o['said'][2])]) or (None, None, None)
-    known = list(sizes.values())
     for a in sizes:
         for b in sizes:
             # Shops mistype sizes. It only counts when the usual sizes differ and no two shops across the border agree.
@@ -82,23 +92,25 @@ def judge(offers):
     kept = [o for o in offers if middle / FAR < o['usual'] < middle * FAR]
     by = defaultdict(list)
     for o in kept:
-        by[o['country']].append(o['usual'])
+        if o['euro']:
+            by[o['country']].append(o['euro'])
     price = {c: statistics.median(v) for c, v in by.items()}
     if len(price) < 2:
-        return kept, price, None, 'price'
+        return kept, price, None, 'price' if len({o['country'] for o in kept}) < 2 else 'sale'
     if max(price.values()) / min(price.values()) >= FAR:
         return kept, price, None, 'price'
-    return kept, price, common([k for k in known if k[0] or k[2]]) or (None, None, None), None
+    return kept, price, common([o['said'] for o in kept if o['said'][0] or o['said'][2]]) or (None, None, None), None
 
 
 def past(db, codes):
-    """Price per product, country and list. A shop missing from one list keeps its last price until it is back."""
+    """Price per product, country and list. A shop that is missing or only shows a sale price
+    keeps its last normal price for up to two lists."""
     db.register('codes_in', __import__('pyarrow').table({'code': list(codes)}))
     return db.execute("""
         WITH d AS (SELECT country, day, row_number() OVER (PARTITION BY country ORDER BY day) AS k FROM (SELECT DISTINCT country, day FROM prices)),
-             p AS (SELECT p.country, p.chain, coalesce(p.barcode, m.barcode) AS code, k, min(coalesce(p.euro, p.promo_euro)) AS euro
+             p AS (SELECT p.country, p.chain, coalesce(p.barcode, m.barcode) AS code, k, min(p.euro) AS euro
                    FROM prices p JOIN d USING (country, day) LEFT JOIN matches m ON p.country = 'BG' AND m.chain = p.chain AND m.item = p.item
-                   WHERE coalesce(p.barcode, m.barcode) IN (SELECT code FROM codes_in) GROUP BY ALL),
+                   WHERE coalesce(p.barcode, m.barcode) IN (SELECT code FROM codes_in) AND p.euro IS NOT NULL GROUP BY ALL),
              n AS (SELECT *, least(coalesce(lead(k) OVER (PARTITION BY country, chain, code ORDER BY k), k + 1), k + 3) AS until FROM p),
              f AS (SELECT n.country, n.code, n.euro, unnest(range(n.k, n.until)) AS k FROM n)
         SELECT f.code, f.country, d.day::VARCHAR, round(median(f.euro), 3) FROM f JOIN d USING (country, k) WHERE f.euro IS NOT NULL
@@ -147,12 +159,12 @@ def run():
             doubt.append(dict(barcode=code, why=why, offers=[(o['country'], o['chain'], o['name'], round(o['usual'], 2)) for o in best.values()]))
             continue
         kept = [o for o in kept if o['country'] in price]
-        title = min((o['name'] for o in kept if o['country'] in ('HR', 'RS')), key=lambda n: (n.isupper(), abs(len(n) - 32)), default=kept[0]['name'])
         brand = common([(o['brand'] or '').strip().title() for o in kept])
+        title = nicest([o['name'] for o in kept if o['country'] in ('HR', 'RS')] or [kept[0]['name']], brand)
         category = common([o['category'] for o in kept if o['country'] == 'RS']) or common([o['category'] for o in kept if o['country'] == 'BG'])
         products.append((code, title, brand, say(*sz), shelf(category), *(round(price[c], 3) if c in price else None for c in ('HR', 'RS', 'BG')),
                          len(price), len(kept), ' '.join(dict.fromkeys(plain(' '.join([code, brand or '', *(o['name'] for o in kept)])).split()))))
-        offers += [(code, o['country'], NAMES[o['country'], o['chain']], o['name'], o['item'], round(o['usual'], 3), o['price'], o['promo'], round(o['promo_euro'], 3) if o['promo_euro'] else None,
+        offers += [(code, o['country'], NAMES[o['country'], o['chain']], o['name'], o['item'], round(o['euro'], 3) if o['euro'] else None, o['price'], o['promo'], round(o['promo_euro'], 3) if o['promo_euro'] else None,
                     o['currency'], o['stores'], o['lowest'], o['highest'], o['how'], o['sure'], o['day'], o['file'], o['line']) for o in sorted(kept, key=lambda o: o['usual'])]
     if not products or len({o[1] for o in offers}) < 3:
         sys.exit('STOPPED: a country is missing. The app keeps its last good file.')
@@ -179,6 +191,11 @@ def run():
     lines = defaultdict(list)
     for code, country, day, euro in history:
         lines[code, country].append([day, euro])
+    for p in products:  # the last point is the price on the label
+        for c, v in zip(('HR', 'RS', 'BG'), p[5:8]):
+            if v:
+                points = lines[p[0], c]
+                points[:] = [q for q in points if q[0] != str(top[c])] + [[str(top[c]), v]]
     out.executemany('INSERT INTO past VALUES (?, ?, ?)', [(*k, json.dumps(v, separators=(',', ':'))) for k, v in lines.items()])
     out.executemany('INSERT INTO source VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)', sources(db, top))
     for f in sorted({o[16] for o in offers}):
