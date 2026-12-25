@@ -10,12 +10,12 @@
 4. App, tests, zip, handoff. Done.
 
 ## Results
-**How much:** 196.9 million shop prices in 54 files become 4.2 million daily prices per chain, kept as 1.25 million price periods. The app shows 15,031 products sold in at least two of the three countries, 380 of them in all three.
+**How much:** 196.9 million shop prices in 482 daily lists become 4.2 million daily prices per chain, kept as 1.25 million price periods. The app shows 15,033 products sold in at least two of the three countries, 380 of them in all three.
 
 **The finding.** 14,582 products are sold in Croatia and Serbia. The typical one costs 4.1% more in Croatia (range 3.9 to 4.5%), but at average pay before tax it takes 50% longer to earn in Serbia, and longer for 96% of the products.
 Limits: every product counts the same, whatever people buy; half of them are body care, because dm sells in both; own brands and loose food are missing; one day, 24 and 25 December 2026; pay before tax. In products sold by 3 or more chains in both countries, Croatia is 9.6% dearer. This says nothing about why.
 
-**Matching the Bulgarian lists** (24,710 items without a barcode; 1,273 matched for sure, 5%):
+**Matching the Bulgarian lists** (24,710 items without a barcode; 1,277 matched for sure, 5%):
 | | Checked | Clearly right | Wrong | Could not tell | Share right, range |
 |---|---|---|---|---|---|
 | Matched by name, trained model and rules | 120 | 112 | 3 | 5 | 93%, 87 to 97% |
@@ -29,7 +29,7 @@ Limits: every product counts the same, whatever people buy; half of them are bod
 
 **Pack sizes:** for 3,052 products Open Food Facts or Open Beauty Facts also gives a size. 96% agree.
 
-**Run time on one laptop:** reading all files 18 minutes, history under 1 minute, app file half a minute, matching all Bulgarian names about 25 minutes on an RTX 4050.
+**Run time on one laptop:** reading all files 18 minutes, history under 1 minute, app file half a minute, matching all Bulgarian names 21 minutes on an RTX 4050.
 
 ## Sources and terms (read December 2026)
 | What | Source | Terms | What we use |

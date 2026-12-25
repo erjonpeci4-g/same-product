@@ -12,7 +12,7 @@ Limits: 14,582 products, 24 and 25 December 2026, each counted once, half of the
 
 **Built with:** Python, DuckDB, Apache Iceberg, Arrow, Qwen3-Embedding-0.6B, LightGBM, SQLite.
 
-**Download:** `dist/same-product.zip` (made by `python make_zip.py`), ZIPSIZE MB. First start downloads nothing; needs Python 3.11.
+**Download:** `dist/same-product.zip` (made by `python make_zip.py`), 5.9 MB. First start downloads nothing; needs Python 3.11.
 
 **Must be credited:** the shops' price lists through cijene.dev, data.gov.rs and kolkostruva.bg; the three statistics offices; Eurostat.
 

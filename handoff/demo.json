@@ -1,0 +1,2917 @@
+{
+ "note": "Real results of the app. Prices are normal shelf prices in euro with tax, the middle chain of each country. The match checks were written by an AI model, not a person.",
+ "days": {
+  "HR": "2026-12-24",
+  "RS": "2026-12-25",
+  "BG": "2026-12-24"
+ },
+ "pay_per_month_euro": {
+  "HR": 2195.0,
+  "RS": 1405.39,
+  "BG": 1458.0
+ },
+ "products": 15033,
+ "finding": {
+  "products": 14582,
+  "price": 1.0408483896307934,
+  "work": 1.500549704245149
+ },
+ "held_back": {
+  "size": 317,
+  "sale": 1219,
+  "price": 206
+ },
+ "examples": [
+  {
+   "code": "7622210194046",
+   "name": "Milka Oreo",
+   "brand": "Milka",
+   "size": "100 g",
+   "shelf": "Sweets and cereals",
+   "hr": 2.49,
+   "rs": 1.785,
+   "bg": 1.835,
+   "countries": 3,
+   "shops": 16,
+   "offers": [
+    {
+     "code": "7622210194046",
+     "country": "BG",
+     "shop": "Supermarket 24-7",
+     "name": "ШОКОЛАД МИЛКА OREO 100 ГР",
+     "item": "7622210194046",
+     "euro": 1.41,
+     "price": 1.41,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 2,
+     "lowest": 1.41,
+     "highest": 1.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "BG/2026-12-24.zip#СУПЕРМАРКЕТ 24-7 (Супермаркет 24-7 ЕООД)_206525940.csv",
+     "line": 488,
+     "url": "https://kolkostruva.bg/opendata_files/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "СУПЕРМАРКЕТ 24-7 (Супермаркет 24-7 ЕООД)_206525940.csv"
+    },
+    {
+     "code": "7622210194046",
+     "country": "BG",
+     "shop": "Hypermarket Janet",
+     "name": "ШОКОЛАД МИЛКА ОРЕО 100ГР",
+     "item": "231914",
+     "euro": 1.63,
+     "price": 1.63,
+     "promo": 1.03,
+     "promo_euro": 1.03,
+     "currency": "EUR",
+     "stores": 1,
+     "lowest": 1.03,
+     "highest": 1.63,
+     "how": "name",
+     "sure": 0.6954147802280592,
+     "day": "2026-12-24",
+     "file": "BG/2026-12-24.zip#Хипермаркет Жанет (Жанет Свиленград ООД)_204096886.csv",
+     "line": 416,
+     "url": "https://kolkostruva.bg/opendata_files/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "Хипермаркет Жанет (Жанет Свиленград ООД)_204096886.csv"
+    },
+    {
+     "code": "7622210194046",
+     "country": "BG",
+     "shop": "CBA",
+     "name": "ШОКОЛАД МИЛКА ОРЕО 100ГР",
+     "item": "617820",
+     "euro": 2.04,
+     "price": 2.04,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 47,
+     "lowest": 1.43,
+     "highest": 2.04,
+     "how": "name",
+     "sure": 0.6954147802280592,
+     "day": "2026-12-24",
+     "file": "BG/2026-12-24.zip#Бурлекс (ЦБА ЕАД)_202420609.csv",
+     "line": 25019,
+     "url": "https://kolkostruva.bg/opendata_files/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "Бурлекс (ЦБА ЕАД)_202420609.csv"
+    },
+    {
+     "code": "7622210194046",
+     "country": "BG",
+     "shop": "Dar",
+     "name": "ШОКОЛАД МИЛКА 100Г ОРЕО",
+     "item": "049016",
+     "euro": 2.45,
+     "price": 2.45,
+     "promo": 1.32,
+     "promo_euro": 1.32,
+     "currency": "EUR",
+     "stores": 20,
+     "lowest": 1.32,
+     "highest": 2.45,
+     "how": "name",
+     "sure": 0.7024246494090637,
+     "day": "2026-12-24",
+     "file": "BG/2026-12-24.zip#Магазини ДАР (Никон НК ЕООД)_121127450.csv",
+     "line": 390,
+     "url": "https://kolkostruva.bg/opendata_files/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "Магазини ДАР (Никон НК ЕООД)_121127450.csv"
+    },
+    {
+     "code": "7622210194046",
+     "country": "HR",
+     "shop": "Plodine",
+     "name": "COKOLADA OREO COOKIE 100 G MILKA",
+     "item": "774007",
+     "euro": 1.39,
+     "price": 1.39,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 154,
+     "lowest": 1.39,
+     "highest": 1.39,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/plodine.prices.csv.gz",
+     "line": 28274,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:34",
+     "inside": "plodine/prices.csv"
+    },
+    {
+     "code": "7622210194046",
+     "country": "HR",
+     "shop": "Lidl",
+     "name": "Milka Oreo",
+     "item": "212782",
+     "euro": 1.49,
+     "price": 1.49,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 68,
+     "lowest": 1.49,
+     "highest": 1.49,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/lidl.prices.csv.gz",
+     "line": 30963,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:55",
+     "inside": "lidl/prices.csv"
+    },
+    {
+     "code": "7622210194046",
+     "country": "HR",
+     "shop": "Konzum",
+     "name": "ČOKOLADA MILKA OREO 100g",
+     "item": "90055995",
+     "euro": 2.49,
+     "price": 2.49,
+     "promo": 1.39,
+     "promo_euro": 1.39,
+     "currency": "EUR",
+     "stores": 563,
+     "lowest": 1.39,
+     "highest": 2.49,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/konzum.prices.csv.gz",
+     "line": 1377198,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:08",
+     "inside": "konzum/prices.csv"
+    },
+    {
+     "code": "7622210194046",
+     "country": "HR",
+     "shop": "KTC",
+     "name": "MILKA OREO COOKIES 100g",
+     "item": "518250",
+     "euro": 2.49,
+     "price": 2.49,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 31,
+     "lowest": 2.49,
+     "highest": 2.49,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/ktc.prices.csv.gz",
+     "line": 8173,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:50",
+     "inside": "ktc/prices.csv"
+    },
+    {
+     "code": "7622210194046",
+     "country": "HR",
+     "shop": "Spar",
+     "name": "ČOKOLADA MILKA OREO 100 g",
+     "item": "210944",
+     "euro": 2.49,
+     "price": 2.49,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 145,
+     "lowest": 2.49,
+     "highest": 2.69,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/spar.prices.csv.gz",
+     "line": 1851,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:16",
+     "inside": "spar/prices.csv"
+    },
+    {
+     "code": "7622210194046",
+     "country": "HR",
+     "shop": "Tommy",
+     "name": "ČOKOLADA OREO 100 g MILKA",
+     "item": "10002646",
+     "euro": 2.75,
+     "price": 2.75,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 244,
+     "lowest": 2.49,
+     "highest": 2.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/tommy.prices.csv.gz",
+     "line": 39744,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "tommy/prices.csv"
+    },
+    {
+     "code": "7622210194046",
+     "country": "RS",
+     "shop": "Fortuna",
+     "name": "ČOKOLADA MILKA 100G SA OREO KEKSOM 4075",
+     "item": "7622210194046",
+     "euro": 1.36,
+     "price": 159.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 159.99,
+     "highest": 159.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/fortuna.csv.gz",
+     "line": 40209,
+     "url": "https://lpfr.blob.core.windows.net/cene/cene_proizvoda_Fortuna%20Market%20d.o.o..csv?sv=2025-07-05&spr=https&st=2026-10-12T12%3A05%3A47Z&se=2040-12-31T13%3A05%3A00Z&sr=b&sp=r&sig=%2BjXm2NOLeevB2bn5LMykqB7VkhtOF5ypn%2BvXlsZaoU0%3D",
+     "fetched": "2026-12-25T16:30:40",
+     "inside": ""
+    },
+    {
+     "code": "7622210194046",
+     "country": "RS",
+     "shop": "Europrom",
+     "name": "COK.MILKA OREO 100g",
+     "item": "7622210194046",
+     "euro": 1.529,
+     "price": 179.9,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 179.9,
+     "highest": 179.9,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/europrom.csv.gz",
+     "line": 36291,
+     "url": "https://api.nitsolutions.rs/api/v1/external/cenovnik/00fc017c-0f22-40c2-9e38-50f4c4a66f80.csv",
+     "fetched": "2026-12-25T16:30:35",
+     "inside": ""
+    },
+    {
+     "code": "7622210194046",
+     "country": "RS",
+     "shop": "Aman",
+     "name": "COKOLADA MILKA OREO 100G",
+     "item": "7622210194046",
+     "euro": 1.7,
+     "price": 199.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 199.99,
+     "highest": 199.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/aman.csv.gz",
+     "line": 33169,
+     "url": "https://lpfr.blob.core.windows.net/cene/cene_proizvoda_AMAN%20DOO.csv?sv=2025-07-05&spr=https&st=2026-10-14T11%3A04%3A33Z&se=2040-12-31T12%3A04%3A00Z&sr=b&sp=r&sig=YS0tjYdECfbCZNJpDrcjhG74bGKqbS%2BrKXxsVlNCqeg%3D",
+     "fetched": "2026-12-25T16:30:30",
+     "inside": ""
+    },
+    {
+     "code": "7622210194046",
+     "country": "RS",
+     "shop": "Maxi",
+     "name": "Cokolada Oreo Milka 100g",
+     "item": "7622210194046",
+     "euro": 1.87,
+     "price": 219.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 3,
+     "lowest": 169.99,
+     "highest": 219.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/delhaize.csv.gz",
+     "line": 117305,
+     "url": "https://tsmdelhaizeserbia.delhaize.rs/PublicDoc/cene_proizvoda_Delhaize.csv",
+     "fetched": "2026-12-25T16:30:11",
+     "inside": ""
+    },
+    {
+     "code": "7622210194046",
+     "country": "RS",
+     "shop": "Idea, Mercator, Roda",
+     "name": "ČOKOLADA MILKA OREO COOK 100G MONDE",
+     "item": "7622210194046",
+     "euro": 1.955,
+     "price": 229.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 3,
+     "lowest": 229.99,
+     "highest": 229.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/idea.csv.gz",
+     "line": 261512,
+     "url": "https://ideacenovnici.blob.core.windows.net/cenovnici/drzavni/cene_proizvoda_ideamarketi.csv",
+     "fetched": "2026-12-25T16:30:16",
+     "inside": ""
+    },
+    {
+     "code": "7622210194046",
+     "country": "RS",
+     "shop": "Super Vero",
+     "name": "ČOKOLADA MILKA OREO 100G KRAFT",
+     "item": "7622210194046",
+     "euro": 1.955,
+     "price": 229.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 229.99,
+     "highest": 229.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/veropoulos.csv.gz",
+     "line": 62665,
+     "url": "https://lpfr.blob.core.windows.net/cene/cene_proizvoda_Veropoulos%20d.o.o..csv?sv=2025-07-05&spr=https&st=2026-10-19T09%3A30%3A45Z&se=2040-12-31T10%3A30%3A00Z&sr=b&sp=r&sig=smS9O9ae7%2FJOI7dFKORgN4mSm34ZnMKhl9yeQ%2FaMji8%3D&rscc=no-cache",
+     "fetched": "2026-12-25T16:30:37",
+     "inside": ""
+    }
+   ],
+   "past": {
+    "BG": [
+     [
+      "2025-11-01",
+      2.04
+     ],
+     [
+      "2025-12-01",
+      1.836
+     ],
+     [
+      "2026-01-01",
+      1.835
+     ],
+     [
+      "2026-02-01",
+      1.835
+     ],
+     [
+      "2026-03-01",
+      2.04
+     ],
+     [
+      "2026-04-01",
+      1.835
+     ],
+     [
+      "2026-05-01",
+      1.835
+     ],
+     [
+      "2026-06-01",
+      1.835
+     ],
+     [
+      "2026-07-01",
+      1.835
+     ],
+     [
+      "2026-08-01",
+      1.835
+     ],
+     [
+      "2026-09-01",
+      1.835
+     ],
+     [
+      "2026-10-01",
+      1.835
+     ],
+     [
+      "2026-11-01",
+      1.835
+     ],
+     [
+      "2026-12-01",
+      1.835
+     ],
+     [
+      "2026-12-24",
+      1.835
+     ]
+    ],
+    "HR": [
+     [
+      "2025-06-01",
+      2.49
+     ],
+     [
+      "2025-07-01",
+      2.49
+     ],
+     [
+      "2025-08-01",
+      2.49
+     ],
+     [
+      "2025-09-01",
+      2.49
+     ],
+     [
+      "2025-10-01",
+      2.49
+     ],
+     [
+      "2025-11-01",
+      2.49
+     ],
+     [
+      "2025-12-01",
+      2.49
+     ],
+     [
+      "2026-01-01",
+      2.49
+     ],
+     [
+      "2026-02-01",
+      2.49
+     ],
+     [
+      "2026-03-01",
+      2.49
+     ],
+     [
+      "2026-04-01",
+      2.49
+     ],
+     [
+      "2026-05-01",
+      2.49
+     ],
+     [
+      "2026-06-01",
+      2.49
+     ],
+     [
+      "2026-07-01",
+      2.49
+     ],
+     [
+      "2026-08-01",
+      2.49
+     ],
+     [
+      "2026-09-01",
+      2.24
+     ],
+     [
+      "2026-10-01",
+      2.27
+     ],
+     [
+      "2026-11-01",
+      2.27
+     ],
+     [
+      "2026-12-01",
+      2.32
+     ],
+     [
+      "2026-12-24",
+      2.49
+     ]
+    ],
+    "RS": [
+     [
+      "2026-09-01",
+      1.79
+     ],
+     [
+      "2026-10-01",
+      1.787
+     ],
+     [
+      "2026-11-01",
+      1.787
+     ],
+     [
+      "2026-12-01",
+      1.785
+     ],
+     [
+      "2026-12-25",
+      1.785
+     ]
+    ]
+   }
+  },
+  {
+   "code": "5449000054227",
+   "name": "Coca Cola, 1l",
+   "brand": "Coca Cola",
+   "size": "1 l",
+   "shelf": "Coffee, tea and soft drinks",
+   "hr": 1.65,
+   "rs": 1.02,
+   "bg": null,
+   "countries": 2,
+   "shops": 16,
+   "offers": [
+    {
+     "code": "5449000054227",
+     "country": "HR",
+     "shop": "Kaufland",
+     "name": "Coca Cola 1 l PET",
+     "item": "02300411",
+     "euro": 1.65,
+     "price": 1.65,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 52,
+     "lowest": 1.65,
+     "highest": 1.65,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/kaufland.prices.csv.gz",
+     "line": 10434,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:31:01",
+     "inside": "kaufland/prices.csv"
+    },
+    {
+     "code": "5449000054227",
+     "country": "HR",
+     "shop": "KTC",
+     "name": "COCA COLA 1/1 PVC",
+     "item": "27889",
+     "euro": 1.65,
+     "price": 1.65,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 31,
+     "lowest": 1.58,
+     "highest": 1.65,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/ktc.prices.csv.gz",
+     "line": 6422,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:50",
+     "inside": "ktc/prices.csv"
+    },
+    {
+     "code": "5449000054227",
+     "country": "HR",
+     "shop": "Lidl",
+     "name": "Coca Cola, 1l",
+     "item": "4501",
+     "euro": 1.65,
+     "price": 1.65,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 118,
+     "lowest": 1.65,
+     "highest": 1.65,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/lidl.prices.csv.gz",
+     "line": 3466,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:55",
+     "inside": "lidl/prices.csv"
+    },
+    {
+     "code": "5449000054227",
+     "country": "HR",
+     "shop": "Plodine",
+     "name": "COCA COLA 1 L PET",
+     "item": "010863",
+     "euro": 1.65,
+     "price": 1.65,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 154,
+     "lowest": 1.65,
+     "highest": 1.65,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/plodine.prices.csv.gz",
+     "line": 71,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:34",
+     "inside": "plodine/prices.csv"
+    },
+    {
+     "code": "5449000054227",
+     "country": "HR",
+     "shop": "Konzum",
+     "name": "GAZ PIĆE COCA COLA 1L",
+     "item": "03160839",
+     "euro": 1.75,
+     "price": 1.75,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 570,
+     "lowest": 1.65,
+     "highest": 2.05,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/konzum.prices.csv.gz",
+     "line": 652,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:08",
+     "inside": "konzum/prices.csv"
+    },
+    {
+     "code": "5449000054227",
+     "country": "HR",
+     "shop": "Spar",
+     "name": "GAZIRANO PIĆE COCA-COLA 1 L",
+     "item": "32362",
+     "euro": 1.75,
+     "price": 1.75,
+     "promo": 1.39,
+     "promo_euro": 1.39,
+     "currency": "EUR",
+     "stores": 145,
+     "lowest": 1.39,
+     "highest": 1.75,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/spar.prices.csv.gz",
+     "line": 64476,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:16",
+     "inside": "spar/prices.csv"
+    },
+    {
+     "code": "5449000054227",
+     "country": "HR",
+     "shop": "Tommy",
+     "name": "NAPITAK GAZ.1 L COCA-COLA PET",
+     "item": "10000137",
+     "euro": 1.79,
+     "price": 1.79,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 244,
+     "lowest": 1.65,
+     "highest": 2.05,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/tommy.prices.csv.gz",
+     "line": 38489,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "tommy/prices.csv"
+    },
+    {
+     "code": "5449000054227",
+     "country": "RS",
+     "shop": "Lidl",
+     "name": "Coca-Cola Regular MK12 1l",
+     "item": "5449000054227",
+     "euro": 0.935,
+     "price": 109.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 109.99,
+     "highest": 109.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/lidl.csv.gz",
+     "line": 12913,
+     "url": "https://www.lidl.rs/explore/assets/webPriceData/rs/cene_proizvoda_Lidl.csv",
+     "fetched": "2026-12-25T16:30:18",
+     "inside": ""
+    },
+    {
+     "code": "5449000054227",
+     "country": "RS",
+     "shop": "Maxi",
+     "name": "Coca-Cola 1l PET",
+     "item": "5449000054227",
+     "euro": 0.977,
+     "price": 114.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 4,
+     "lowest": 114.99,
+     "highest": 117.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/delhaize.csv.gz",
+     "line": 119571,
+     "url": "https://tsmdelhaizeserbia.delhaize.rs/PublicDoc/cene_proizvoda_Delhaize.csv",
+     "fetched": "2026-12-25T16:30:11",
+     "inside": ""
+    },
+    {
+     "code": "5449000054227",
+     "country": "RS",
+     "shop": "Univerexport",
+     "name": "COCA-COLA 1L",
+     "item": "5449000054227",
+     "euro": 0.977,
+     "price": 114.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 3,
+     "lowest": 114.99,
+     "highest": 124.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/univerexport.csv.gz",
+     "line": 36943,
+     "url": "https://ucloud.univerexport.rs/opendata/univer.csv",
+     "fetched": "2026-12-25T16:30:25",
+     "inside": ""
+    },
+    {
+     "code": "5449000054227",
+     "country": "RS",
+     "shop": "Super Vero",
+     "name": "SOK GAZIRANI COCA COLA 1L PET",
+     "item": "5449000054227",
+     "euro": 0.977,
+     "price": 114.99,
+     "promo": 99.99,
+     "promo_euro": 0.85,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 99.99,
+     "highest": 114.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/veropoulos.csv.gz",
+     "line": 58547,
+     "url": "https://lpfr.blob.core.windows.net/cene/cene_proizvoda_Veropoulos%20d.o.o..csv?sv=2025-07-05&spr=https&st=2026-10-19T09%3A30%3A45Z&se=2040-12-31T10%3A30%3A00Z&sr=b&sp=r&sig=smS9O9ae7%2FJOI7dFKORgN4mSm34ZnMKhl9yeQ%2FaMji8%3D&rscc=no-cache",
+     "fetched": "2026-12-25T16:30:37",
+     "inside": ""
+    },
+    {
+     "code": "5449000054227",
+     "country": "RS",
+     "shop": "Fortuna",
+     "name": "SOK COCA COLA 1L PVC F27",
+     "item": "5449000054227",
+     "euro": 1.02,
+     "price": 119.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 119.99,
+     "highest": 119.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/fortuna.csv.gz",
+     "line": 37215,
+     "url": "https://lpfr.blob.core.windows.net/cene/cene_proizvoda_Fortuna%20Market%20d.o.o..csv?sv=2025-07-05&spr=https&st=2026-10-12T12%3A05%3A47Z&se=2040-12-31T13%3A05%3A00Z&sr=b&sp=r&sig=%2BjXm2NOLeevB2bn5LMykqB7VkhtOF5ypn%2BvXlsZaoU0%3D",
+     "fetched": "2026-12-25T16:30:40",
+     "inside": ""
+    },
+    {
+     "code": "5449000054227",
+     "country": "RS",
+     "shop": "Gomex",
+     "name": "OBP COCA COLA PET 1L",
+     "item": "5449000054227",
+     "euro": 1.02,
+     "price": 119.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 119.99,
+     "highest": 119.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/gomex.csv.gz",
+     "line": 31462,
+     "url": "https://aswcene.gomex.rs/upload/cene_proizvoda_gomex.csv",
+     "fetched": "2026-12-25T16:30:27",
+     "inside": ""
+    },
+    {
+     "code": "5449000054227",
+     "country": "RS",
+     "shop": "Aman",
+     "name": "COCA COLA 1L PVC",
+     "item": "5449000054227",
+     "euro": 1.062,
+     "price": 124.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 124.99,
+     "highest": 124.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/aman.csv.gz",
+     "line": 30069,
+     "url": "https://lpfr.blob.core.windows.net/cene/cene_proizvoda_AMAN%20DOO.csv?sv=2025-07-05&spr=https&st=2026-10-14T11%3A04%3A33Z&se=2040-12-31T12%3A04%3A00Z&sr=b&sp=r&sig=YS0tjYdECfbCZNJpDrcjhG74bGKqbS%2BrKXxsVlNCqeg%3D",
+     "fetched": "2026-12-25T16:30:30",
+     "inside": ""
+    },
+    {
+     "code": "5449000054227",
+     "country": "RS",
+     "shop": "Idea, Mercator, Roda",
+     "name": "SOK COCA COLA 1L COCA COLA",
+     "item": "5449000054227",
+     "euro": 1.062,
+     "price": 124.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 3,
+     "lowest": 124.99,
+     "highest": 124.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/idea.csv.gz",
+     "line": 257632,
+     "url": "https://ideacenovnici.blob.core.windows.net/cenovnici/drzavni/cene_proizvoda_ideamarketi.csv",
+     "fetched": "2026-12-25T16:30:16",
+     "inside": ""
+    },
+    {
+     "code": "5449000054227",
+     "country": "RS",
+     "shop": "Medius",
+     "name": "COCA COLA 1L PET",
+     "item": "5449000054227",
+     "euro": 1.062,
+     "price": 124.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 124.99,
+     "highest": 124.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/medius.csv.gz",
+     "line": 32519,
+     "url": "https://medius.rs/razmena/cene_proizvoda_medius.csv",
+     "fetched": "2026-12-25T16:30:32",
+     "inside": ""
+    }
+   ],
+   "past": {
+    "HR": [
+     [
+      "2025-06-01",
+      1.48
+     ],
+     [
+      "2025-07-01",
+      1.59
+     ],
+     [
+      "2025-08-01",
+      1.59
+     ],
+     [
+      "2025-09-01",
+      1.59
+     ],
+     [
+      "2025-10-01",
+      1.59
+     ],
+     [
+      "2025-11-01",
+      1.59
+     ],
+     [
+      "2025-12-01",
+      1.59
+     ],
+     [
+      "2026-01-01",
+      1.59
+     ],
+     [
+      "2026-02-01",
+      1.59
+     ],
+     [
+      "2026-03-01",
+      1.59
+     ],
+     [
+      "2026-04-01",
+      1.59
+     ],
+     [
+      "2026-05-01",
+      1.59
+     ],
+     [
+      "2026-06-01",
+      1.59
+     ],
+     [
+      "2026-07-01",
+      1.59
+     ],
+     [
+      "2026-08-01",
+      1.65
+     ],
+     [
+      "2026-09-01",
+      1.65
+     ],
+     [
+      "2026-10-01",
+      1.65
+     ],
+     [
+      "2026-11-01",
+      1.65
+     ],
+     [
+      "2026-12-01",
+      1.65
+     ],
+     [
+      "2026-12-24",
+      1.65
+     ]
+    ],
+    "RS": [
+     [
+      "2026-09-01",
+      1.023
+     ],
+     [
+      "2026-10-01",
+      1.021
+     ],
+     [
+      "2026-11-01",
+      1.021
+     ],
+     [
+      "2026-12-01",
+      1.02
+     ],
+     [
+      "2026-12-25",
+      1.02
+     ]
+    ]
+   }
+  },
+  {
+   "code": "8076800195057",
+   "name": "Barilla Spaghetti, 500g",
+   "brand": "Barilla",
+   "size": "500 g",
+   "shelf": "Pantry",
+   "hr": 1.09,
+   "rs": 1.683,
+   "bg": 1.5,
+   "countries": 3,
+   "shops": 16,
+   "offers": [
+    {
+     "code": "8076800195057",
+     "country": "BG",
+     "shop": "Bravo",
+     "name": "СПАГЕТИ №5 БАРИЛА 500 ГР",
+     "item": "8076800195057",
+     "euro": 1.5,
+     "price": 1.5,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 1,
+     "lowest": 1.5,
+     "highest": 1.5,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "BG/2026-12-24.zip#Магазини Браво (ОРБИС ЕООД)_122044801.csv",
+     "line": 442,
+     "url": "https://kolkostruva.bg/opendata_files/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "Магазини Браво (ОРБИС ЕООД)_122044801.csv"
+    },
+    {
+     "code": "8076800195057",
+     "country": "HR",
+     "shop": "Kaufland",
+     "name": "Barilla Tjestenina Spaghetti n.5 500g_OC",
+     "item": "04100066",
+     "euro": null,
+     "price": null,
+     "promo": 0.94,
+     "promo_euro": 0.94,
+     "currency": "EUR",
+     "stores": 53,
+     "lowest": 0.94,
+     "highest": 0.94,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/kaufland.prices.csv.gz",
+     "line": 11370,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:31:01",
+     "inside": "kaufland/prices.csv"
+    },
+    {
+     "code": "8076800195057",
+     "country": "HR",
+     "shop": "Konzum",
+     "name": "TIJESTO SPAGHETT 5 500g BARILLA",
+     "item": "04050075",
+     "euro": 1.09,
+     "price": 1.09,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 568,
+     "lowest": 1.09,
+     "highest": 1.09,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/konzum.prices.csv.gz",
+     "line": 817,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:08",
+     "inside": "konzum/prices.csv"
+    },
+    {
+     "code": "8076800195057",
+     "country": "HR",
+     "shop": "KTC",
+     "name": "BARILLA SPAGHETTI 500g N5",
+     "item": "41232",
+     "euro": 1.09,
+     "price": 1.09,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 30,
+     "lowest": 1.09,
+     "highest": 1.09,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/ktc.prices.csv.gz",
+     "line": 7431,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:50",
+     "inside": "ktc/prices.csv"
+    },
+    {
+     "code": "8076800195057",
+     "country": "HR",
+     "shop": "Lidl",
+     "name": "Barilla Spaghetti, 500g",
+     "item": "9186",
+     "euro": 1.09,
+     "price": 1.09,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 1,
+     "lowest": 1.09,
+     "highest": 1.09,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/lidl.prices.csv.gz",
+     "line": 1528256,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:55",
+     "inside": "lidl/prices.csv"
+    },
+    {
+     "code": "8076800195057",
+     "country": "HR",
+     "shop": "Plodine",
+     "name": "TJESTENINA SPAGHETTI 5 500 G BARILLA KUTIJA",
+     "item": "042468",
+     "euro": 1.09,
+     "price": 1.09,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 154,
+     "lowest": 1.09,
+     "highest": 1.09,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/plodine.prices.csv.gz",
+     "line": 1434,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:34",
+     "inside": "plodine/prices.csv"
+    },
+    {
+     "code": "8076800195057",
+     "country": "HR",
+     "shop": "Spar",
+     "name": "TJES.BARILLA SPAGHETTI 500 g",
+     "item": "17957",
+     "euro": 1.09,
+     "price": 1.09,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 143,
+     "lowest": 1.09,
+     "highest": 1.09,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/spar.prices.csv.gz",
+     "line": 803,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:16",
+     "inside": "spar/prices.csv"
+    },
+    {
+     "code": "8076800195057",
+     "country": "HR",
+     "shop": "Tommy",
+     "name": "TJ.BARILLA SPAGH. BR.5 500 g",
+     "item": "10000410",
+     "euro": 1.09,
+     "price": 1.09,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 244,
+     "lowest": 1.09,
+     "highest": 1.09,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/tommy.prices.csv.gz",
+     "line": 294,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "tommy/prices.csv"
+    },
+    {
+     "code": "8076800195057",
+     "country": "RS",
+     "shop": "Aman",
+     "name": "BARILLA SPAGHETTI 5 500G",
+     "item": "8076800195057",
+     "euro": 1.36,
+     "price": 159.99,
+     "promo": 119.99,
+     "promo_euro": 1.02,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 119.99,
+     "highest": 159.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/aman.csv.gz",
+     "line": 33972,
+     "url": "https://lpfr.blob.core.windows.net/cene/cene_proizvoda_AMAN%20DOO.csv?sv=2025-07-05&spr=https&st=2026-10-14T11%3A04%3A33Z&se=2040-12-31T12%3A04%3A00Z&sr=b&sp=r&sig=YS0tjYdECfbCZNJpDrcjhG74bGKqbS%2BrKXxsVlNCqeg%3D",
+     "fetched": "2026-12-25T16:30:30",
+     "inside": ""
+    },
+    {
+     "code": "8076800195057",
+     "country": "RS",
+     "shop": "Lidl",
+     "name": "Barilla Spaghetti MK24 500g",
+     "item": "8076800195057",
+     "euro": 1.36,
+     "price": 159.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 159.99,
+     "highest": 159.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/lidl.csv.gz",
+     "line": 12980,
+     "url": "https://www.lidl.rs/explore/assets/webPriceData/rs/cene_proizvoda_Lidl.csv",
+     "fetched": "2026-12-25T16:30:18",
+     "inside": ""
+    },
+    {
+     "code": "8076800195057",
+     "country": "RS",
+     "shop": "Europrom",
+     "name": "SPAGETINI 5- 500g BARILLA 057",
+     "item": "8076800195057",
+     "euro": 1.614,
+     "price": 189.9,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 189.9,
+     "highest": 189.9,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/europrom.csv.gz",
+     "line": 37363,
+     "url": "https://api.nitsolutions.rs/api/v1/external/cenovnik/00fc017c-0f22-40c2-9e38-50f4c4a66f80.csv",
+     "fetched": "2026-12-25T16:30:35",
+     "inside": ""
+    },
+    {
+     "code": "8076800195057",
+     "country": "RS",
+     "shop": "Univerexport",
+     "name": "TESTENINA ŠPAGETE N.5 BARILLA 500G",
+     "item": "8076800195057",
+     "euro": 1.674,
+     "price": 196.99,
+     "promo": 117.99,
+     "promo_euro": 1.003,
+     "currency": "RSD",
+     "stores": 3,
+     "lowest": 117.99,
+     "highest": 206.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/univerexport.csv.gz",
+     "line": 142495,
+     "url": "https://ucloud.univerexport.rs/opendata/univer.csv",
+     "fetched": "2026-12-25T16:30:25",
+     "inside": ""
+    },
+    {
+     "code": "8076800195057",
+     "country": "RS",
+     "shop": "Maxi",
+     "name": "Spagete no5 Barilla 500g",
+     "item": "8076800195057",
+     "euro": 1.691,
+     "price": 198.99,
+     "promo": 139.99,
+     "promo_euro": 1.19,
+     "currency": "RSD",
+     "stores": 4,
+     "lowest": 139.99,
+     "highest": 198.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/delhaize.csv.gz",
+     "line": 111829,
+     "url": "https://tsmdelhaizeserbia.delhaize.rs/PublicDoc/cene_proizvoda_Delhaize.csv",
+     "fetched": "2026-12-25T16:30:11",
+     "inside": ""
+    },
+    {
+     "code": "8076800195057",
+     "country": "RS",
+     "shop": "Super Vero",
+     "name": "ŠPAGETI SPAGHETTI NO.5 500GR BARILLA",
+     "item": "8076800195057",
+     "euro": 1.7,
+     "price": 199.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 199.99,
+     "highest": 199.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/veropoulos.csv.gz",
+     "line": 64472,
+     "url": "https://lpfr.blob.core.windows.net/cene/cene_proizvoda_Veropoulos%20d.o.o..csv?sv=2025-07-05&spr=https&st=2026-10-19T09%3A30%3A45Z&se=2040-12-31T10%3A30%3A00Z&sr=b&sp=r&sig=smS9O9ae7%2FJOI7dFKORgN4mSm34ZnMKhl9yeQ%2FaMji8%3D&rscc=no-cache",
+     "fetched": "2026-12-25T16:30:37",
+     "inside": ""
+    },
+    {
+     "code": "8076800195057",
+     "country": "RS",
+     "shop": "Idea, Mercator, Roda",
+     "name": "SPAGHETTI NO5 500G BARILLA",
+     "item": "8076800195057",
+     "euro": 1.785,
+     "price": 209.99,
+     "promo": 149.99,
+     "promo_euro": 1.275,
+     "currency": "RSD",
+     "stores": 3,
+     "lowest": 149.99,
+     "highest": 209.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/idea.csv.gz",
+     "line": 260865,
+     "url": "https://ideacenovnici.blob.core.windows.net/cenovnici/drzavni/cene_proizvoda_ideamarketi.csv",
+     "fetched": "2026-12-25T16:30:16",
+     "inside": ""
+    },
+    {
+     "code": "8076800195057",
+     "country": "RS",
+     "shop": "Gomex",
+     "name": "TESTENINA BARILLA ŠPAGETI N5 500G",
+     "item": "8076800195057",
+     "euro": 1.827,
+     "price": 214.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 214.99,
+     "highest": 214.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/gomex.csv.gz",
+     "line": 34137,
+     "url": "https://aswcene.gomex.rs/upload/cene_proizvoda_gomex.csv",
+     "fetched": "2026-12-25T16:30:27",
+     "inside": ""
+    }
+   ],
+   "past": {
+    "BG": [
+     [
+      "2025-11-01",
+      1.938
+     ],
+     [
+      "2025-12-01",
+      1.478
+     ],
+     [
+      "2026-01-01",
+      1.478
+     ],
+     [
+      "2026-02-01",
+      1.48
+     ],
+     [
+      "2026-03-01",
+      1.48
+     ],
+     [
+      "2026-04-01",
+      1.84
+     ],
+     [
+      "2026-05-01",
+      1.48
+     ],
+     [
+      "2026-06-01",
+      1.48
+     ],
+     [
+      "2026-07-01",
+      1.48
+     ],
+     [
+      "2026-08-01",
+      1.95
+     ],
+     [
+      "2026-09-01",
+      1.95
+     ],
+     [
+      "2026-10-01",
+      1.95
+     ],
+     [
+      "2026-11-01",
+      1.95
+     ],
+     [
+      "2026-12-01",
+      1.5
+     ],
+     [
+      "2026-12-24",
+      1.5
+     ]
+    ],
+    "HR": [
+     [
+      "2025-06-01",
+      1.09
+     ],
+     [
+      "2025-07-01",
+      1.09
+     ],
+     [
+      "2025-08-01",
+      1.09
+     ],
+     [
+      "2025-09-01",
+      1.09
+     ],
+     [
+      "2025-10-01",
+      1.09
+     ],
+     [
+      "2025-11-01",
+      1.09
+     ],
+     [
+      "2025-12-01",
+      1.09
+     ],
+     [
+      "2026-01-01",
+      1.09
+     ],
+     [
+      "2026-02-01",
+      1.09
+     ],
+     [
+      "2026-03-01",
+      1.09
+     ],
+     [
+      "2026-04-01",
+      1.09
+     ],
+     [
+      "2026-05-01",
+      1.09
+     ],
+     [
+      "2026-06-01",
+      1.09
+     ],
+     [
+      "2026-07-01",
+      1.09
+     ],
+     [
+      "2026-08-01",
+      1.09
+     ],
+     [
+      "2026-09-01",
+      1.09
+     ],
+     [
+      "2026-10-01",
+      1.09
+     ],
+     [
+      "2026-11-01",
+      1.09
+     ],
+     [
+      "2026-12-01",
+      1.09
+     ],
+     [
+      "2026-12-24",
+      1.09
+     ]
+    ],
+    "RS": [
+     [
+      "2026-09-01",
+      1.7
+     ],
+     [
+      "2026-10-01",
+      1.698
+     ],
+     [
+      "2026-11-01",
+      1.684
+     ],
+     [
+      "2026-12-01",
+      1.683
+     ],
+     [
+      "2026-12-25",
+      1.683
+     ]
+    ]
+   }
+  },
+  {
+   "code": "7614500010013",
+   "name": "Toblerone čokolada 100 g",
+   "brand": "Toblerone",
+   "size": "100 g",
+   "shelf": "Sweets and cereals",
+   "hr": 3.04,
+   "rs": 3.357,
+   "bg": 2.81,
+   "countries": 3,
+   "shops": 20,
+   "offers": [
+    {
+     "code": "7614500010013",
+     "country": "BG",
+     "shop": "Supermarket 24-7",
+     "name": "ШОКОЛАД ТОБЛЕРОН 100 ГР",
+     "item": "7614500010013",
+     "euro": 2.33,
+     "price": 2.33,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 2,
+     "lowest": 2.33,
+     "highest": 2.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "BG/2026-12-24.zip#СУПЕРМАРКЕТ 24-7 (Супермаркет 24-7 ЕООД)_206525940.csv",
+     "line": 387,
+     "url": "https://kolkostruva.bg/opendata_files/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "СУПЕРМАРКЕТ 24-7 (Супермаркет 24-7 ЕООД)_206525940.csv"
+    },
+    {
+     "code": "7614500010013",
+     "country": "BG",
+     "shop": "Minimart",
+     "name": "Шоколад Toblerone 100 Гр.",
+     "item": "900001107",
+     "euro": 2.48,
+     "price": 2.48,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 373,
+     "lowest": 2.48,
+     "highest": 2.6,
+     "how": "name",
+     "sure": 0.8029710537337165,
+     "day": "2026-12-24",
+     "file": "BG/2026-12-24.zip#МИНИМАРТ (БГК АД)_207064349.csv",
+     "line": 43,
+     "url": "https://kolkostruva.bg/opendata_files/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "МИНИМАРТ (БГК АД)_207064349.csv"
+    },
+    {
+     "code": "7614500010013",
+     "country": "BG",
+     "shop": "Dar",
+     "name": "ШОКОЛАД ТОБЛЕРОН 100Г",
+     "item": "024704",
+     "euro": 2.49,
+     "price": 2.49,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 19,
+     "lowest": 2.49,
+     "highest": 2.49,
+     "how": "name",
+     "sure": 0.6918746789609918,
+     "day": "2026-12-24",
+     "file": "BG/2026-12-24.zip#Магазини ДАР (Никон НК ЕООД)_121127450.csv",
+     "line": 410,
+     "url": "https://kolkostruva.bg/opendata_files/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "Магазини ДАР (Никон НК ЕООД)_121127450.csv"
+    },
+    {
+     "code": "7614500010013",
+     "country": "BG",
+     "shop": "eBag",
+     "name": "Шоколад Toblerone - 100 г",
+     "item": "026229",
+     "euro": 2.81,
+     "price": 2.81,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 1,
+     "lowest": 2.81,
+     "highest": 2.81,
+     "how": "name",
+     "sure": 0.8287337352477914,
+     "day": "2026-12-24",
+     "file": "BG/2026-12-24.zip#eBag (Кънвиниънс АД)_204786976.csv",
+     "line": 33,
+     "url": "https://kolkostruva.bg/opendata_files/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "eBag (Кънвиниънс АД)_204786976.csv"
+    },
+    {
+     "code": "7614500010013",
+     "country": "BG",
+     "shop": "Kaufland",
+     "name": "Toblerone млечен шоколад 100 г",
+     "item": "02500152",
+     "euro": 2.81,
+     "price": 2.81,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 72,
+     "lowest": 2.81,
+     "highest": 2.81,
+     "how": "name",
+     "sure": 0.813233225005988,
+     "day": "2026-12-24",
+     "file": "BG/2026-12-24.zip#Кауфланд България_131129282.csv",
+     "line": 1174,
+     "url": "https://kolkostruva.bg/opendata_files/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "Кауфланд България_131129282.csv"
+    },
+    {
+     "code": "7614500010013",
+     "country": "BG",
+     "shop": "Hypermarket Janet",
+     "name": "ШОКОЛАД ТОБЛЕРОН 100ГР",
+     "item": "257448",
+     "euro": 2.97,
+     "price": 2.97,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 1,
+     "lowest": 2.97,
+     "highest": 2.97,
+     "how": "name",
+     "sure": 0.6918746789609918,
+     "day": "2026-12-24",
+     "file": "BG/2026-12-24.zip#Хипермаркет Жанет (Жанет Свиленград ООД)_204096886.csv",
+     "line": 505,
+     "url": "https://kolkostruva.bg/opendata_files/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "Хипермаркет Жанет (Жанет Свиленград ООД)_204096886.csv"
+    },
+    {
+     "code": "7614500010013",
+     "country": "BG",
+     "shop": "CBA",
+     "name": "ШОКОЛАД ТОБЛЕРОН 100ГР",
+     "item": "10013",
+     "euro": 3.19,
+     "price": 3.19,
+     "promo": 1.99,
+     "promo_euro": 1.99,
+     "currency": "EUR",
+     "stores": 47,
+     "lowest": 1.99,
+     "highest": 3.19,
+     "how": "name",
+     "sure": 0.6918746789609918,
+     "day": "2026-12-24",
+     "file": "BG/2026-12-24.zip#Бурлекс (ЦБА ЕАД)_202420609.csv",
+     "line": 46,
+     "url": "https://kolkostruva.bg/opendata_files/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "Бурлекс (ЦБА ЕАД)_202420609.csv"
+    },
+    {
+     "code": "7614500010013",
+     "country": "HR",
+     "shop": "Plodine",
+     "name": "COKOLADA TOBLERONE 100 G ALPSKA",
+     "item": "031589",
+     "euro": 1.99,
+     "price": 1.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 154,
+     "lowest": 1.99,
+     "highest": 1.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/plodine.prices.csv.gz",
+     "line": 873,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:34",
+     "inside": "plodine/prices.csv"
+    },
+    {
+     "code": "7614500010013",
+     "country": "HR",
+     "shop": "Kaufland",
+     "name": "Toblerone čokolada 100 g",
+     "item": "00034323",
+     "euro": 2.99,
+     "price": 2.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 53,
+     "lowest": 2.99,
+     "highest": 2.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/kaufland.prices.csv.gz",
+     "line": 696,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:31:01",
+     "inside": "kaufland/prices.csv"
+    },
+    {
+     "code": "7614500010013",
+     "country": "HR",
+     "shop": "KTC",
+     "name": "TOBLERONE ČOK.100g ALPSKA",
+     "item": "02230",
+     "euro": 2.99,
+     "price": 2.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 29,
+     "lowest": 2.99,
+     "highest": 2.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/ktc.prices.csv.gz",
+     "line": 5239,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:50",
+     "inside": "ktc/prices.csv"
+    },
+    {
+     "code": "7614500010013",
+     "country": "HR",
+     "shop": "Spar",
+     "name": "ČOK.TOBLERONE 100 g",
+     "item": "25490",
+     "euro": 3.09,
+     "price": 3.09,
+     "promo": 2.14,
+     "promo_euro": 2.14,
+     "currency": "EUR",
+     "stores": 145,
+     "lowest": 2.14,
+     "highest": 3.09,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/spar.prices.csv.gz",
+     "line": 63984,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:16",
+     "inside": "spar/prices.csv"
+    },
+    {
+     "code": "7614500010013",
+     "country": "HR",
+     "shop": "Tommy",
+     "name": "ČOKOLADA MLIJ. 100 g TOBLERONE",
+     "item": "10001879",
+     "euro": 3.29,
+     "price": 3.29,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "EUR",
+     "stores": 244,
+     "lowest": 2.99,
+     "highest": 3.59,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/tommy.prices.csv.gz",
+     "line": 39430,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:45",
+     "inside": "tommy/prices.csv"
+    },
+    {
+     "code": "7614500010013",
+     "country": "HR",
+     "shop": "Konzum",
+     "name": "ČOKOLADA TOBLERONE MLIJ 100g",
+     "item": "04210054",
+     "euro": 3.89,
+     "price": 3.89,
+     "promo": 1.69,
+     "promo_euro": 1.69,
+     "currency": "EUR",
+     "stores": 529,
+     "lowest": 1.69,
+     "highest": 3.89,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-24",
+     "file": "HR/2026-12-24/konzum.prices.csv.gz",
+     "line": 1376683,
+     "url": "https://api.cijene.dev/v0/archive/2026-12-24.zip",
+     "fetched": "2026-12-25T16:30:08",
+     "inside": "konzum/prices.csv"
+    },
+    {
+     "code": "7614500010013",
+     "country": "RS",
+     "shop": "Fortuna",
+     "name": "TOBLERONE 100G MLEČNA",
+     "item": "7614500010013",
+     "euro": 2.55,
+     "price": 299.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 299.99,
+     "highest": 299.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/fortuna.csv.gz",
+     "line": 41072,
+     "url": "https://lpfr.blob.core.windows.net/cene/cene_proizvoda_Fortuna%20Market%20d.o.o..csv?sv=2025-07-05&spr=https&st=2026-10-12T12%3A05%3A47Z&se=2040-12-31T13%3A05%3A00Z&sr=b&sp=r&sig=%2BjXm2NOLeevB2bn5LMykqB7VkhtOF5ypn%2BvXlsZaoU0%3D",
+     "fetched": "2026-12-25T16:30:40",
+     "inside": ""
+    },
+    {
+     "code": "7614500010013",
+     "country": "RS",
+     "shop": "Europrom",
+     "name": "TOBLERONE MILK 100G",
+     "item": "7614500010013",
+     "euro": 2.719,
+     "price": 319.9,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 319.9,
+     "highest": 319.9,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/europrom.csv.gz",
+     "line": 37109,
+     "url": "https://api.nitsolutions.rs/api/v1/external/cenovnik/00fc017c-0f22-40c2-9e38-50f4c4a66f80.csv",
+     "fetched": "2026-12-25T16:30:35",
+     "inside": ""
+    },
+    {
+     "code": "7614500010013",
+     "country": "RS",
+     "shop": "Univerexport",
+     "name": "ČOKOLADA MLEČNA ŽUTE TOBLERONE 100G",
+     "item": "7614500010013",
+     "euro": 2.72,
+     "price": 319.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 3,
+     "lowest": 319.99,
+     "highest": 319.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/univerexport.csv.gz",
+     "line": 131297,
+     "url": "https://ucloud.univerexport.rs/opendata/univer.csv",
+     "fetched": "2026-12-25T16:30:25",
+     "inside": ""
+    },
+    {
+     "code": "7614500010013",
+     "country": "RS",
+     "shop": "Aman",
+     "name": "COKOLADA TOBLERONE MILK 100G",
+     "item": "7614500010013",
+     "euro": 3.357,
+     "price": 394.99,
+     "promo": 199.99,
+     "promo_euro": 1.7,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 199.99,
+     "highest": 394.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/aman.csv.gz",
+     "line": 33211,
+     "url": "https://lpfr.blob.core.windows.net/cene/cene_proizvoda_AMAN%20DOO.csv?sv=2025-07-05&spr=https&st=2026-10-14T11%3A04%3A33Z&se=2040-12-31T12%3A04%3A00Z&sr=b&sp=r&sig=YS0tjYdECfbCZNJpDrcjhG74bGKqbS%2BrKXxsVlNCqeg%3D",
+     "fetched": "2026-12-25T16:30:30",
+     "inside": ""
+    },
+    {
+     "code": "7614500010013",
+     "country": "RS",
+     "shop": "Super Vero",
+     "name": "ČOKOLADA TOBLERONE MILK 100GR KRAFT",
+     "item": "7614500010013",
+     "euro": 3.357,
+     "price": 394.99,
+     "promo": 239.99,
+     "promo_euro": 2.04,
+     "currency": "RSD",
+     "stores": 1,
+     "lowest": 239.99,
+     "highest": 394.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/veropoulos.csv.gz",
+     "line": 62776,
+     "url": "https://lpfr.blob.core.windows.net/cene/cene_proizvoda_Veropoulos%20d.o.o..csv?sv=2025-07-05&spr=https&st=2026-10-19T09%3A30%3A45Z&se=2040-12-31T10%3A30%3A00Z&sr=b&sp=r&sig=smS9O9ae7%2FJOI7dFKORgN4mSm34ZnMKhl9yeQ%2FaMji8%3D&rscc=no-cache",
+     "fetched": "2026-12-25T16:30:37",
+     "inside": ""
+    },
+    {
+     "code": "7614500010013",
+     "country": "RS",
+     "shop": "Idea, Mercator, Roda",
+     "name": "ČOKOLADA TOBLERONE ML 100G MONDELEZ",
+     "item": "7614500010013",
+     "euro": 3.485,
+     "price": 409.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 3,
+     "lowest": 409.99,
+     "highest": 409.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/idea.csv.gz",
+     "line": 249513,
+     "url": "https://ideacenovnici.blob.core.windows.net/cenovnici/drzavni/cene_proizvoda_ideamarketi.csv",
+     "fetched": "2026-12-25T16:30:16",
+     "inside": ""
+    },
+    {
+     "code": "7614500010013",
+     "country": "RS",
+     "shop": "Maxi",
+     "name": "Cokolada mlecna Toblerone 100g",
+     "item": "7614500010013",
+     "euro": 3.527,
+     "price": 414.99,
+     "promo": null,
+     "promo_euro": null,
+     "currency": "RSD",
+     "stores": 4,
+     "lowest": 414.99,
+     "highest": 431.99,
+     "how": "barcode",
+     "sure": null,
+     "day": "2026-12-25",
+     "file": "RS/2026-12-25/delhaize.csv.gz",
+     "line": 111518,
+     "url": "https://tsmdelhaizeserbia.delhaize.rs/PublicDoc/cene_proizvoda_Delhaize.csv",
+     "fetched": "2026-12-25T16:30:11",
+     "inside": ""
+    }
+   ],
+   "past": {
+    "BG": [
+     [
+      "2025-11-01",
+      2.96
+     ],
+     [
+      "2025-12-01",
+      2.884
+     ],
+     [
+      "2026-01-01",
+      2.81
+     ],
+     [
+      "2026-02-01",
+      2.96
+     ],
+     [
+      "2026-03-01",
+      2.965
+     ],
+     [
+      "2026-04-01",
+      2.96
+     ],
+     [
+      "2026-05-01",
+      2.96
+     ],
+     [
+      "2026-06-01",
+      2.96
+     ],
+     [
+      "2026-07-01",
+      2.96
+     ],
+     [
+      "2026-08-01",
+      2.96
+     ],
+     [
+      "2026-09-01",
+      2.81
+     ],
+     [
+      "2026-10-01",
+      2.81
+     ],
+     [
+      "2026-11-01",
+      2.81
+     ],
+     [
+      "2026-12-01",
+      2.81
+     ],
+     [
+      "2026-12-24",
+      2.81
+     ]
+    ],
+    "HR": [
+     [
+      "2025-06-01",
+      2.99
+     ],
+     [
+      "2025-07-01",
+      2.99
+     ],
+     [
+      "2025-08-01",
+      2.99
+     ],
+     [
+      "2025-09-01",
+      2.99
+     ],
+     [
+      "2025-10-01",
+      2.99
+     ],
+     [
+      "2025-11-01",
+      2.99
+     ],
+     [
+      "2025-12-01",
+      2.99
+     ],
+     [
+      "2026-01-01",
+      2.99
+     ],
+     [
+      "2026-02-01",
+      2.99
+     ],
+     [
+      "2026-03-01",
+      2.99
+     ],
+     [
+      "2026-04-01",
+      2.99
+     ],
+     [
+      "2026-05-01",
+      2.99
+     ],
+     [
+      "2026-06-01",
+      2.99
+     ],
+     [
+      "2026-07-01",
+      2.99
+     ],
+     [
+      "2026-08-01",
+      2.99
+     ],
+     [
+      "2026-09-01",
+      2.99
+     ],
+     [
+      "2026-10-01",
+      2.99
+     ],
+     [
+      "2026-11-01",
+      2.99
+     ],
+     [
+      "2026-12-01",
+      2.99
+     ],
+     [
+      "2026-12-24",
+      3.04
+     ]
+    ],
+    "RS": [
+     [
+      "2026-09-01",
+      3.366
+     ],
+     [
+      "2026-10-01",
+      3.362
+     ],
+     [
+      "2026-11-01",
+      2.722
+     ],
+     [
+      "2026-12-01",
+      3.357
+     ],
+     [
+      "2026-12-25",
+      3.357
+     ]
+    ]
+   }
+  }
+ ],
+ "random_products": [
+  {
+   "code": "3614227962897",
+   "name": "MF puder kremasti Miracle Touch 080",
+   "size": "",
+   "shelf": "Body care",
+   "hr": 16.9,
+   "rs": 13.592,
+   "bg": null,
+   "shops": 2
+  },
+  {
+   "code": "4059729276698",
+   "name": "Catrice olovka za usne Plumping 040",
+   "size": "",
+   "shelf": "Body care",
+   "hr": 2.6,
+   "rs": 2.542,
+   "bg": null,
+   "shops": 3
+  },
+  {
+   "code": "4070765061031",
+   "name": "dmBio čaj žalfija 20 kesica",
+   "size": "30 g (20 pieces)",
+   "shelf": "Coffee, tea and soft drinks",
+   "hr": 1.45,
+   "rs": 1.692,
+   "bg": null,
+   "shops": 2
+  },
+  {
+   "code": "4070765077070",
+   "name": "Profissimo salvete tačke i srca 33x33cm",
+   "size": "20 pieces",
+   "shelf": "Paper and kitchen",
+   "hr": 1.15,
+   "rs": 1.267,
+   "bg": null,
+   "shops": 2
+  },
+  {
+   "code": "7612412429527",
+   "name": "Curaprox BE You Pasta za Zube Žuta 60ml",
+   "size": "60 ml",
+   "shelf": "Body care",
+   "hr": 10.97,
+   "rs": 11.552,
+   "bg": null,
+   "shops": 3
+  },
+  {
+   "code": "9000101738575",
+   "name": "Got2b Gel za kosu Ultra Glued 150 ml",
+   "size": "150 ml",
+   "shelf": "Body care",
+   "hr": 6.0,
+   "rs": 7.055,
+   "bg": null,
+   "shops": 5
+  },
+  {
+   "code": "3600541309081",
+   "name": "Sampon Fructis SOS Repair 250ml",
+   "size": "250 ml",
+   "shelf": "Body care",
+   "hr": 3.99,
+   "rs": 3.57,
+   "bg": 4.44,
+   "shops": 12
+  },
+  {
+   "code": "9005800354521",
+   "name": "Nivea Intimo Losion 250 ML Fresh Comfort",
+   "size": "250 ml",
+   "shelf": "Body care",
+   "hr": 5.99,
+   "rs": 5.695,
+   "bg": null,
+   "shops": 2
+  },
+  {
+   "code": "3856020911911",
+   "name": "Mist Self Tanning 150ML Biobaza",
+   "size": "150 ml",
+   "shelf": "Body care",
+   "hr": 9.99,
+   "rs": 11.381,
+   "bg": null,
+   "shops": 5
+  },
+  {
+   "code": "9005800399560",
+   "name": "Labello Bridgerton Vanilla Caramel 4,8 g",
+   "size": "4.8 g",
+   "shelf": "Body care",
+   "hr": 3.5,
+   "rs": 4.246,
+   "bg": null,
+   "shops": 3
+  },
+  {
+   "code": "5900617002617",
+   "name": "Muesli Crunchy Čok Banana 350g Sante",
+   "size": "350 g",
+   "shelf": "Sweets and cereals",
+   "hr": 3.49,
+   "rs": 3.4,
+   "bg": null,
+   "shops": 3
+  },
+  {
+   "code": "5997253515991",
+   "name": "Always Ultra Normal Plus 10**",
+   "size": "",
+   "shelf": "Body care",
+   "hr": 2.49,
+   "rs": 2.04,
+   "bg": null,
+   "shops": 2
+  },
+  {
+   "code": "5010724526798",
+   "name": "Batiste suho pranje kose Cherry 200ml",
+   "size": "200 ml",
+   "shelf": "Body care",
+   "hr": 4.59,
+   "rs": 5.355,
+   "bg": null,
+   "shops": 6
+  },
+  {
+   "code": "4066447976915",
+   "name": "tIU sjajilo za usne Gloss Goals 140",
+   "size": "",
+   "shelf": "Body care",
+   "hr": 2.55,
+   "rs": 2.202,
+   "bg": null,
+   "shops": 2
+  },
+  {
+   "code": "8606029964082",
+   "name": "Rock Limunada 0,5L",
+   "size": "500 ml",
+   "shelf": "Coffee, tea and soft drinks",
+   "hr": 1.85,
+   "rs": 0.922,
+   "bg": null,
+   "shops": 7
+  },
+  {
+   "code": "5099873046067",
+   "name": "Viski Jack Daniels 0,5l",
+   "size": "500 ml",
+   "shelf": "Beer, wine and spirits",
+   "hr": 19.79,
+   "rs": 23.898,
+   "bg": null,
+   "shops": 8
+  },
+  {
+   "code": "5000204333169",
+   "name": "Glade Electric 20ML Refil Sandalwood",
+   "size": "20 ml",
+   "shelf": "Cleaning",
+   "hr": 7.25,
+   "rs": 4.59,
+   "bg": null,
+   "shops": 7
+  },
+  {
+   "code": "9000100695732",
+   "name": "Gliss Serum 75 ML Oil Elixir",
+   "size": "75 ml",
+   "shelf": "Body care",
+   "hr": 7.15,
+   "rs": 7.433,
+   "bg": null,
+   "shops": 5
+  },
+  {
+   "code": "8076809574075",
+   "name": "Keks Pan DI Stelle 350g 488001",
+   "size": "350 g",
+   "shelf": "Sweets and cereals",
+   "hr": 4.59,
+   "rs": 3.68,
+   "bg": null,
+   "shops": 4
+  },
+  {
+   "code": "8606018943074",
+   "name": "SpongeBob Enjoy jaje 20g",
+   "size": "20 g",
+   "shelf": "Sweets and cereals",
+   "hr": 0.59,
+   "rs": 0.934,
+   "bg": null,
+   "shops": 4
+  }
+ ],
+ "random_in_three_countries": [
+  {
+   "code": "8076808060654",
+   "name": "FARFALLE 500g BARILLA",
+   "size": "500 g",
+   "shelf": "Pantry",
+   "hr": 2.85,
+   "rs": 1.869,
+   "bg": 1.84,
+   "shops": 3
+  },
+  {
+   "code": "8718951576971",
+   "name": "Sampon Palmolive Normal Hair-Aloe 350ml",
+   "size": "350 ml",
+   "shelf": "Body care",
+   "hr": 4.04,
+   "rs": 2.881,
+   "bg": 2.475,
+   "shops": 14
+  },
+  {
+   "code": "8000500359556",
+   "name": "Ferrero Raffaello čokolada",
+   "size": "90 g",
+   "shelf": "Sweets and cereals",
+   "hr": 2.99,
+   "rs": 2.762,
+   "bg": 3.22,
+   "shops": 15
+  },
+  {
+   "code": "4070765014877",
+   "name": "babylove vlažne mar. 99% voda 4x80kom",
+   "size": "80 pieces",
+   "shelf": "Paper and kitchen",
+   "hr": 6.6,
+   "rs": 5.092,
+   "bg": 6.45,
+   "shops": 3
+  },
+  {
+   "code": "0000080177616",
+   "name": "Kinder Čokolada 8 komada, 100g",
+   "size": "100 g",
+   "shelf": "Sweets and cereals",
+   "hr": 1.99,
+   "rs": 1.795,
+   "bg": 2.93,
+   "shops": 12
+  },
+  {
+   "code": "8718951708686",
+   "name": "Pasta za zube Colgate Max White 75ml",
+   "size": "75 ml",
+   "shelf": "Body care",
+   "hr": 4.29,
+   "rs": 4.165,
+   "bg": 2.76,
+   "shops": 13
+  },
+  {
+   "code": "3600542290289",
+   "name": "Garnier Fructis Rege.hairfood papaj350ml",
+   "size": "350 ml",
+   "shelf": "Body care",
+   "hr": 4.765,
+   "rs": 5.907,
+   "bg": 5.87,
+   "shops": 6
+  },
+  {
+   "code": "3838824086750",
+   "name": "schauma 7 Herbs šampon 400 ml",
+   "size": "400 ml",
+   "shelf": "Body care",
+   "hr": 3.59,
+   "rs": 3.4,
+   "bg": 3.145,
+   "shops": 16
+  },
+  {
+   "code": "5010724530009",
+   "name": "pearl drops smokers pasta za zube 50ml",
+   "size": "50 ml",
+   "shelf": "Body care",
+   "hr": 3.95,
+   "rs": 3.273,
+   "bg": 2.855,
+   "shops": 4
+  },
+  {
+   "code": "3600542632072",
+   "name": "Botanic Therapy šampon Avocado 400 ml",
+   "size": "400 ml",
+   "shelf": "Body care",
+   "hr": 4.95,
+   "rs": 4.813,
+   "bg": 4.47,
+   "shops": 10
+  },
+  {
+   "code": "8001250152039",
+   "name": "Pasta Tagliatelle 500G DE Cecco",
+   "size": "500 g",
+   "shelf": "Pantry",
+   "hr": 3.49,
+   "rs": 4.675,
+   "bg": 3.57,
+   "shops": 6
+  },
+  {
+   "code": "3228022000298",
+   "name": "President maslac light 250 g",
+   "size": "250 g",
+   "shelf": "Milk, cheese and eggs",
+   "hr": 4.69,
+   "rs": 4.505,
+   "bg": 6.08,
+   "shops": 10
+  },
+  {
+   "code": "9000101647433",
+   "name": "Schauma šampon herbs&volume 400ml",
+   "size": "400 ml",
+   "shelf": "Body care",
+   "hr": 3.59,
+   "rs": 3.634,
+   "bg": 4.09,
+   "shops": 6
+  },
+  {
+   "code": "9000101287431",
+   "name": "Gliss šampon split end miracle 400ml",
+   "size": "400 ml",
+   "shelf": "Body care",
+   "hr": 6.49,
+   "rs": 4.671,
+   "bg": 5.44,
+   "shops": 14
+  },
+  {
+   "code": "5054563219251",
+   "name": "Zubna pasta SSD Pronamel 2+Kids 50ml",
+   "size": "50 ml",
+   "shelf": "Body care",
+   "hr": 4.29,
+   "rs": 4.165,
+   "bg": 3.995,
+   "shops": 13
+  },
+  {
+   "code": "4070765001105",
+   "name": "Balea Prof. šampon Brilliant Blond 250ml",
+   "size": "250 ml",
+   "shelf": "Body care",
+   "hr": 1.65,
+   "rs": 1.692,
+   "bg": 1.65,
+   "shops": 3
+  },
+  {
+   "code": "7622210999108",
+   "name": "Milka čokolada Oreo 100 g",
+   "size": "100 g",
+   "shelf": "Sweets and cereals",
+   "hr": 2.09,
+   "rs": 1.615,
+   "bg": 1.99,
+   "shops": 3
+  },
+  {
+   "code": "4070765017328",
+   "name": "Balea čvrsti sapun Sensitive 150g",
+   "size": "150 g",
+   "shelf": "Body care",
+   "hr": 0.65,
+   "rs": 0.638,
+   "bg": 0.6,
+   "shops": 3
+  },
+  {
+   "code": "6920354822421",
+   "name": "Pasta Colgate Naturals Charcoal 75ml",
+   "size": "75 ml",
+   "shelf": "Body care",
+   "hr": 3.07,
+   "rs": 3.825,
+   "bg": 2.625,
+   "shops": 9
+  },
+  {
+   "code": "7322541171739",
+   "name": "Zewa Aqua tube DeluxDel.care 3sl 8x150",
+   "size": "8 pieces",
+   "shelf": "Paper and kitchen",
+   "hr": 2.99,
+   "rs": 3.492,
+   "bg": 3.01,
+   "shops": 9
+  }
+ ],
+ "matching": {
+  "name": {
+   "checked": 120,
+   "right": 112,
+   "unsure": 5,
+   "wrong": 3,
+   "share_right": 0.933,
+   "low": 0.874,
+   "high": 0.966
+  },
+  "number": {
+   "checked": 40,
+   "right": 38,
+   "unsure": 2,
+   "wrong": 0,
+   "share_right": 0.95,
+   "low": 0.835,
+   "high": 0.986
+  },
+  "spelling only": {
+   "checked": 61,
+   "right": 50,
+   "unsure": 3,
+   "wrong": 8,
+   "share_right": 0.82,
+   "low": 0.705,
+   "high": 0.896
+  }
+ },
+ "match_sample": [
+  {
+   "how": "name",
+   "score": "0.73",
+   "chain": "kome",
+   "bulgarian_name": "паста Barilla Фусили №98 500гр",
+   "names_there": "Barilla fusilli n.98 500 g ; TIJESTO FUSILLI 98 500g BARILLA ; BARILLA FUSILLI 98 500g SVEDRI",
+   "verdict": "right"
+  },
+  {
+   "how": "number",
+   "score": "0.78",
+   "chain": "dm",
+   "bulgarian_name": "Botanic THERAPY ш-н Avocado Oil 400ml",
+   "names_there": "Botanic Therapy šampon Avocado 400 ml ; Garnier Botanic Th.Šam.za kosu Avok400ml ; ŠAMPON BOTANIC THERAPY AVOCAD 400 ml",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.90",
+   "chain": "dm",
+   "bulgarian_name": "Schauma Шампоан за коса Q10 400ml",
+   "names_there": "Schauma šampon za kosu Q10 400ml ; ŠAMPON SCHAUMA Q10 400ml ; SCHAUMA 400mL ŠAMPON Q10",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.75",
+   "chain": "minima",
+   "bulgarian_name": "Спагети Barilla N3 500 Гр",
+   "names_there": "Barilla Tjesten. Spaghettini n.3 500g_OC ; TIJESTO SPAGHETTINI 3 500g BARILLA ; BARILLA SPAGHETTINI N3 500g",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.89",
+   "chain": "hitmax",
+   "bulgarian_name": "PARODONTAX ПЗ 75МЛ ULTRA CLEAN",
+   "names_there": "Parodontax ultra clean zubna pasta 75 ml ; ZP PARODONT ULTRA CLEAN 75ML ; PARODONTAX ULTRA CLEAN 75mL",
+   "verdict": "right"
+  },
+  {
+   "how": "number",
+   "score": "0.56",
+   "chain": "dm",
+   "bulgarian_name": "Balea Шампоан за обемна коса 300ml",
+   "names_there": "Balea šampon za volumen kose 300 ml ; Balea šampon za     volumen kose 300ml",
+   "verdict": "right"
+  },
+  {
+   "how": "number",
+   "score": "0.67",
+   "chain": "kaufla",
+   "bulgarian_name": "KLC кафе на зърна Dark Roast 1 кг",
+   "names_there": "KLC.Kava u zrnu pržena Extra Dark 1kg",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.79",
+   "chain": "kome",
+   "bulgarian_name": "кафе мляно Lavazza Qualita Rossa 250гр",
+   "names_there": "KAFA LAVAZZA QUALITA ROSSA 250G",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.79",
+   "chain": "kaufla",
+   "bulgarian_name": "Milka шоколад млечен Oreo Brownie 100г",
+   "names_there": "Milka čokolada oreo brownie 100 g ; ČOKOLADA MILKA OREO BROWNIE 100g ; COKOLADA OREO BROWNIE 100 G MILKA",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.66",
+   "chain": "bulmag",
+   "bulgarian_name": "СИРЕНЕ КРАВЕ САЛАКИС ПРЕЗИДЕНТ 250ГР",
+   "names_there": "President Salakis 250 g PVC kutijica ; SIR MEKI PUNOMASNI SALAKIS 250g DUK ; PRESIDENT SALAKIS 250g DUKAT",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.86",
+   "chain": "lilly",
+   "bulgarian_name": "OGX ШАМПОАН ЗА КОСА С БИОТИН И КОЛАГЕН 385МЛ",
+   "names_there": "OGX biotin&kolagen šampon 385ml",
+   "verdict": "right"
+  },
+  {
+   "how": "number",
+   "score": "0.53",
+   "chain": "dm",
+   "bulgarian_name": "ELSEVE Шампоан COLLAGEN LIFTER 400m",
+   "names_there": "Elseve šampon Collagen Lifter 400 ml ; Elseve Šampon Collagen lifter 400 ml ; ŠAMPON ELSEVE COLLAGEN LIFTER 400 ml",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.77",
+   "chain": "lilly",
+   "bulgarian_name": "COLGATE ZIG ZAG CHARCOAL ЧЕТКА ЗА ЗЪБИ 3БР",
+   "names_there": "Colgate zub.čet. Zig Zag medium 3 kom. ; Colgate Čet.za zube zig zag char.med.3/1 ; ČETKICA COLG ZIG ZAG CHARC 3PACK",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.91",
+   "chain": "fantas",
+   "bulgarian_name": "ШАМПОАН SYOSS INTENSE PLEX 440 МЛ",
+   "names_there": "Syoss Šampon Intense plex 440 ml ; ŠAMPON SYOSS INTENSE PLEX 440 ml ; SYOSS SAMPON 440 ML INTENSE PLEX",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.74",
+   "chain": "kaufla",
+   "bulgarian_name": "Fairy препарат за съдове Camomile 900 ml",
+   "names_there": "FAIRY 900ML CHAMOMILE",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.74",
+   "chain": "fantas",
+   "bulgarian_name": "ПАСТА ЗА ЗЪБИ ELMEX CARIES PROTECTION 75 МЛ",
+   "names_there": "elmex zub.pasta CariesProtection 75 ml T ; Elmex zaštita od karijesa pasta 75 ml ; ZP ELMEX ANTI CARIES 75ML",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.66",
+   "chain": "dm",
+   "bulgarian_name": "H&S Шампоан за коса Volume 330ml",
+   "names_there": "ŠAMPON H&S VOLUME 330ML ; ŠAMPON H&S VOLUME 330ML P&G",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.69",
+   "chain": "cbs",
+   "bulgarian_name": "ПЗ ORAL-B 75МЛ ADVANCED SENSITIVITY PROTECTION",
+   "names_there": "Oral-B zub.pasta Adv.Sen.Pro.Cal. 75 ml ; ZP ORAL B ADVANCED SENSITIVE 75 ml",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.89",
+   "chain": "hitmax",
+   "bulgarian_name": "ORAL B ПЗ 75МЛ COMPLETE UTLTIMATE FRESH",
+   "names_there": "Oral B complete ULTIMATE FRESH past.75ml ; PASTA ZA ZUBE ORAL B 75ML ULTIMATE FRESH ; ZP ORAL B COMPLETE ULTIMATEFRE 75ML",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.70",
+   "chain": "cba",
+   "bulgarian_name": "ШОКОЛАД МИЛКА ОРЕО 100ГР",
+   "names_there": "ČOKOLADA MILKA OREO 100g ; MILKA OREO COOKIES 100g ; Milka Oreo",
+   "verdict": "right"
+  },
+  {
+   "how": "number",
+   "score": "0.82",
+   "chain": "dm",
+   "bulgarian_name": "syoss Ш-н за коса COLOR GUARD 440ml",
+   "names_there": "Syoss šampon Color 440ml ; Syoss šampon color guard 440ml ; ŠAMPON SYOSS COLOR 440ml",
+   "verdict": "right"
+  },
+  {
+   "how": "name",
+   "score": "0.88",
+   "chain": "hitmax",
+   "bulgarian_name": "ПАНТЕН Ш-Н 250МЛ AQUA LIGHT",
+   "names_there": "ŠAMPON PANTENE AQUA LIGHT SHAM 250ML ; ŠAMPON PANTENE AQUA LIGHT 250ML P&G ; PANTENE SH 250ML AQUA LIGHT",
+   "verdict": "right"
+  },
+  {
+   "how": "number",
+   "score": "0.16",
+   "chain": "dm",
+   "bulgarian_name": "Balea Prof Шампоан за къдрици 250ml",
+   "names_there": "Balea Prof.šampon Traumlocken 250 ml ; Balea Prof. šampon/  kovrdž. kosu 250ml",
+   "verdict": "right"
+  },
+  {
+   "how": "number",
+   "score": "0.81",
+   "chain": "dm",
+   "bulgarian_name": "Colgate Четка за зъби 360 Med.2бр",
+   "names_there": "Colgate zub.čet.DeepClean 360°med.2 kom. ; Colgate četkica za zube 360med.1+1gratis ; ČETKICA COLG 360 MEDIUM 3800",
+   "verdict": "right"
+  },
+  {
+   "how": "number",
+   "score": "0.87",
+   "chain": "dm",
+   "bulgarian_name": "Colgate Паста за зъби Green Tee 75ml T",
+   "names_there": "Colgate zub.pasta MF Green Tea 75 ml ; Colgate Pasta zubna MaxFr.Green T.75ml ; COLGATE PASTA MAX WHITE 75 ML WHITE GREEN",
+   "verdict": "right"
+  }
+ ],
+ "match_mistakes": [
+  {
+   "how": "name",
+   "score": "0.80",
+   "chain": "dm",
+   "bulgarian_name": "GARNIER FRUCTIS Ш-н SOS Repair 400ml",
+   "names_there": "Fructis krema za kosu SOS Repair 400 ml ; Garnier Fructis SOS Repair 10in1 400ML ; KREMA KOSA FRUCTIS SOS REPAIR 400 ml",
+   "verdict": "wrong: hair cream, not shampoo"
+  },
+  {
+   "how": "name",
+   "score": "0.75",
+   "chain": "fantas",
+   "bulgarian_name": "ПАСТА ЗА ЗЪБИ ELMEX CARIES PROTECTION 2БР Х 75МЛ",
+   "names_there": "elmex zub.pasta CariesProtection 75 ml T ; Elmex zaštita od karijesa pasta 75 ml ; ZP ELMEX ANTI CARIES 75ML",
+   "verdict": "wrong: two tubes, not one"
+  },
+  {
+   "how": "name",
+   "score": "0.70",
+   "chain": "paconi",
+   "bulgarian_name": "МАСЛО ПАЦОНИ СМЕС 82% 250 Г.**",
+   "names_there": "Maslac 82% m.m. 250 g ; MASLAC ALPINETTA 250 g",
+   "verdict": "wrong: butter blend, not butter"
+  }
+ ]
+}

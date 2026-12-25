@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
-FILES = ['start.py', 'app.py', 'README.md', 'app/page.html', 'app/data.sqlite', 'match/__init__.py', 'match/names.py',
+FILES = ['start.py', 'app.py', 'README.md', 'PLAN.md', 'app/page.html', 'app/data.sqlite', 'match/__init__.py', 'match/names.py',
          *[p.relative_to(HERE).as_posix() for p in sorted((HERE / 'app/fonts').iterdir())]]
 
 out = HERE / 'dist' / 'same-product.zip'
